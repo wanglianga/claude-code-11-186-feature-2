@@ -5,6 +5,7 @@ import { ToastHost, toast } from '../components/kit';
 import {
   OverviewPanel, PendingPanel, VerifyPanel, SessionsRecordsPanel, DeviceRecordsPanel, ProfilePanel, SimulatorPanel,
 } from './Panels';
+import MemberPanel from './MemberPanel';
 
 const TOKEN_KEY = 'luggage-staff-token';
 const INFO_KEY = 'luggage-staff-info';
@@ -18,10 +19,11 @@ interface Overview {
   wsClients: number;
 }
 
-type Tab = 'overview' | 'pending' | 'verify' | 'sessions' | 'device' | 'profile' | 'sim';
+type Tab = 'overview' | 'member' | 'pending' | 'verify' | 'sessions' | 'device' | 'profile' | 'sim';
 
 const TABS: Array<{ key: Tab; label: string; testid: string }> = [
   { key: 'overview', label: '柜格总览', testid: 'tab-overview' },
+  { key: 'member', label: '会员凭据', testid: 'tab-member' },
   { key: 'pending', label: '设备待确认', testid: 'tab-pending' },
   { key: 'verify', label: '找回待核', testid: 'tab-verify' },
   { key: 'sessions', label: '办理记录', testid: 'tab-sessions' },
@@ -153,6 +155,7 @@ function StaffConsole({ token, staff, onLogout }: { token: string; staff: StaffI
 
         <main className="staff-content" data-testid="staff-content">
           {tab === 'overview' && <OverviewPanel lockers={overview?.lockers ?? []} />}
+          {tab === 'member' && <MemberPanel token={token} />}
           {tab === 'pending' && <PendingPanel token={token} pending={overview?.pendingCommands ?? []} onChanged={reload} />}
           {tab === 'verify' && <VerifyPanel token={token} onChanged={reload} />}
           {tab === 'sessions' && <SessionsRecordsPanel token={token} />}

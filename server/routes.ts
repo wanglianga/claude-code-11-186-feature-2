@@ -11,6 +11,10 @@ import {
   markRecovered, createVerification, resolveVerification, acquireDesk, releaseDesk,
   currentItems, reconcile,
 } from './domain';
+import {
+  setupMemberProgram, programState, issueMemberCredential, batchIssueCredentials,
+  removeMember, revokeCredential, getPickupView, pickupOpen, pickupComplete, memberReconcile,
+} from './members';
 
 export interface FaultState { profileQueryDown: boolean }
 
@@ -380,7 +384,11 @@ export function createApiRouter(deps: RouteDeps): Router {
   }));
 
   router.get('/admin/reconcile', requireAdmin(deps), wrap(async (_req, res) => {
-    res.json(await reconcile(pool));
+    const report = await reconcile(pool);
+    const memberReport = await memberReconcile(pool);
+    report.invariantErrors.push(...memberReport.errors.map((e) => `[member] ${e}`));
+    (report.counts as Record<string, unknown>).member = memberReport.counts;
+    res.json(report);
   }));
 
   router.post('/admin/device/policy', requireAdmin(deps), wrap(async (req, res) => {
@@ -413,6 +421,90 @@ export function createApiRouter(deps: RouteDeps): Router {
 
   router.post('/admin/device/inject-late/:commandId', requireAdmin(deps), wrap(async (req, res) => {
     res.json(await sim.injectLate(req.params.commandId));
+  }));
+
+  // ---------- 会员批次取物凭据（feature-2） ----------
+  // 手机凭据页：公开只读视图（令牌即能力凭证），任何凭据状态都返回以便渲染拒绝态
+  router.get('/pickup/credential/:token', wrap(async (req, res) => {
+    const view = await getPickupView(pool, String(req.params.token));
+    if (!view) throw httpError(404, 'CREDENTIAL_NOT_FOUND', '凭据不存在或链接无效');
+    res.json(view);
+  }));
+
+  // 手机端凭本人凭据开门：唯一的 member_open 指令入口；凭据在同事务内置 used
+  router.post('/pickup/credential/:token/open', wrap(async (req, res) => {
+    const requestId = requestIdOf(req.body);
+    const startedAt = Number(req.body?.startedAt) || Date.now();
+    const result: any = await pickupOpen(pool, broker, String(req.params.token), requestId, startedAt);
+    if (result.denied) {
+      res.status(result.httpStatus ?? 409).json({
+        denied: true, code: result.code, message: result.message, outcome: result.outcome,
+        credentialId: result.credentialId,
+      });
+      return;
+    }
+    if (!result.replayed && result.command?.status === 'pending') sim.dispatch(result.command);
+    res.status(result.replayed ? 200 : 201).json(result);
+  }));
+
+  // 手机端确认取走本人袋件并关门落锁（登记成员取出 + member_lock，确认后按格内剩余决定释放）
+  router.post('/pickup/credential/:token/complete', wrap(async (req, res) => {
+    const requestId = requestIdOf(req.body);
+    const result: any = await pickupComplete(pool, broker, String(req.params.token), requestId);
+    if (!result.replayed && result.command?.status === 'pending') sim.dispatch(result.command);
+    res.json(result);
+  }));
+
+  // 站员：一键初始化六批 × 20 人排班与按成员格口分配
+  router.post('/staff/member-program/setup', wrap(async (req, res) => {
+    const staff = await staffAuth(req);
+    const result = await setupMemberProgram(pool, broker, { operator: staff.badge });
+    res.status(result.replayed ? 200 : 201).json(result);
+  }));
+
+  // 站员：120 份成员/凭据/袋件/格口状态一次查询（性能门禁接口）
+  router.get('/staff/member-program', wrap(async (req, res) => {
+    await staffAuth(req);
+    res.json(await programState(pool));
+  }));
+
+  // 站员：个人发放 / 交错补发（同步提交，凭据立即可用）
+  router.post('/staff/members/:id/issue', wrap(async (req, res) => {
+    const staff = await staffAuth(req);
+    const result = await issueMemberCredential(pool, broker, req.params.id, { issuedBy: staff.badge });
+    res.status(201).json(result);
+  }));
+
+  // 站员：批量发放整批凭据（默认只发给尚无有效凭据的在籍成员）
+  router.post('/staff/member-batches/:id/issue', wrap(async (req, res) => {
+    const staff = await staffAuth(req);
+    const result = await batchIssueCredentials(pool, broker, req.params.id, {
+      regenerate: false, issuedBy: staff.badge,
+    });
+    res.status(201).json(result);
+  }));
+
+  // 站员：整批换发（批次更新）——旧代数凭据全部 superseded，不会重新生效
+  router.post('/staff/member-batches/:id/regenerate', wrap(async (req, res) => {
+    const staff = await staffAuth(req);
+    const result = await batchIssueCredentials(pool, broker, req.params.id, {
+      regenerate: true, issuedBy: staff.badge,
+    });
+    res.status(201).json(result);
+  }));
+
+  // 站员：批量发放中撤下一位（成员 removed，其有效凭据立即 revoked）
+  router.post('/staff/members/:id/remove', wrap(async (req, res) => {
+    const staff = await staffAuth(req);
+    const reason = String(req.body?.reason ?? '').slice(0, 200);
+    res.json(await removeMember(pool, broker, req.params.id, { reason, by: staff.badge }));
+  }));
+
+  // 站员：撤回单张凭据（撤回后手机端不能再开）
+  router.post('/staff/credentials/:id/revoke', wrap(async (req, res) => {
+    const staff = await staffAuth(req);
+    const reason = String(req.body?.reason ?? '').slice(0, 200);
+    res.json(await revokeCredential(pool, broker, req.params.id, { reason, by: staff.badge }));
   }));
 
   // 错误处理（放在最后）

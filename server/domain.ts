@@ -461,7 +461,7 @@ export async function applyDeviceEvent(pool: Pool, broker: Broker, evt: DeviceEv
 
     let receiptRow: any = null;
 
-    if (cmd.stage === 'deposit_open' || cmd.stage === 'mid_open' || cmd.stage === 'release_open') {
+    if (cmd.stage === 'deposit_open' || cmd.stage === 'mid_open' || cmd.stage === 'release_open' || cmd.stage === 'member_open') {
       await client.query(
         `UPDATE locker SET door_state='open', lock_state='unlocked', version=version+1, updated_at=now() WHERE id=$1`,
         [cmd.locker_id],
@@ -514,6 +514,33 @@ export async function applyDeviceEvent(pool: Pool, broker: Broker, evt: DeviceEv
         'INSERT INTO desk_event(touch_id, session_id, event, reason) VALUES ($1,$2,$3,$4)',
         [sessionRow.touch_id, cmd.session_id, 'release', 'completed'],
       );
+    } else if (cmd.stage === 'member_lock') {
+      // 会员凭据取件后的关门落锁：按 member_bag 聚合格内剩余袋件。
+      // 同格仍有其他成员袋件 → 保持 occupied；全部取空 → 释放格口并结束格主会话。
+      await client.query(
+        `UPDATE locker SET door_state='closed', lock_state='locked', version=version+1, updated_at=now() WHERE id=$1`,
+        [cmd.locker_id],
+      );
+      const remR = await client.query(
+        `SELECT count(*)::int AS bags, COALESCE(SUM(qty),0)::int AS qty
+         FROM member_bag WHERE locker_id=$1 AND status='stored'`,
+        [cmd.locker_id],
+      );
+      const remainingQty = Number(remR.rows[0].qty);
+      await client.query('UPDATE locker SET item_count=$1 WHERE id=$2', [remainingQty, cmd.locker_id]);
+      if (remainingQty === 0 && sessionRow && sessionRow.status === 'active' && sessionRow.channel === 'member_cell') {
+        await client.query(
+          `UPDATE locker SET status='free', door_state='closed', lock_state='locked', item_count=0,
+             current_session_id=NULL, version=version+1, updated_at=now() WHERE id=$1`,
+          [cmd.locker_id],
+        );
+        await client.query(
+          `UPDATE session SET status='completed', item_count=0, completed_at=now(), updated_at=now() WHERE id=$1`,
+          [cmd.session_id],
+        );
+      } else if (sessionRow && sessionRow.status === 'active') {
+        await client.query('UPDATE session SET item_count=$1, updated_at=now() WHERE id=$2', [remainingQty, cmd.session_id]);
+      }
     }
 
     await client.query(
@@ -535,6 +562,10 @@ export async function applyDeviceEvent(pool: Pool, broker: Broker, evt: DeviceEv
     broker.publish({ type: 'session.updated', session: sessionDTO(session) });
     if (receiptRow) broker.publish({ type: 'receipt.issued', receipt: receiptDTO(receiptRow) });
     if (cmd.stage === 'release_lock') broker.publish({ type: 'session.completed', session: sessionDTO(session) });
+    if (cmd.stage === 'member_lock' && session.status === 'completed') {
+      broker.publish({ type: 'session.completed', session: sessionDTO(session) });
+      broker.publish({ type: 'member.cell-released', lockerId: cmd.locker_id, sessionId: cmd.session_id });
+    }
     return { applied: true, outcome: 'applied' as const, commandId: cmd.id, receipt: receiptRow ? receiptDTO(receiptRow) : null, session: sessionDTO(session), locker: lockerDTO(locker) };
   } catch (err) {
     await client.query('ROLLBACK').catch(() => undefined);

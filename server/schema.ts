@@ -148,6 +148,95 @@ CREATE TABLE IF NOT EXISTS device_event_log (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS idx_eventlog_cmd ON device_event_log(command_id);
+
+-- ================= 会员批次取物凭据（feature-2） =================
+-- 活动分六批、每批 20 名成员；成员袋件按成员登记到柜格，同一格可混放多名成员袋件。
+CREATE TABLE IF NOT EXISTS member_batch (
+  id            TEXT PRIMARY KEY,              -- MB-01 .. MB-06
+  seq           INTEGER NOT NULL UNIQUE,      -- 批次序号 1..6
+  name          TEXT NOT NULL,                -- 第一批 … 第六批
+  member_count  INTEGER NOT NULL DEFAULT 20,
+  status        TEXT NOT NULL DEFAULT 'created'
+                CHECK (status IN ('created','issued')),
+  issued_at     TIMESTAMPTZ,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS member (
+  id          TEXT PRIMARY KEY,               -- M-0101（批 01 第 01 人）
+  batch_id    TEXT NOT NULL REFERENCES member_batch(id),
+  seq         INTEGER NOT NULL,               -- 批内序号 1..20
+  name        TEXT NOT NULL,
+  phone_label TEXT NOT NULL DEFAULT '',       -- 手机尾号等展示标记
+  status      TEXT NOT NULL DEFAULT 'active'
+              CHECK (status IN ('active','removed','picked')),
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (batch_id, seq)
+);
+CREATE INDEX IF NOT EXISTS idx_member_batch ON member(batch_id);
+CREATE INDEX IF NOT EXISTS idx_member_status ON member(status);
+
+-- 成员袋件：按成员存放；格口聚合以本表 status='stored' 为唯一依据
+CREATE TABLE IF NOT EXISTS member_bag (
+  id          TEXT PRIMARY KEY,               -- MBAG_…
+  member_id   TEXT NOT NULL REFERENCES member(id),
+  batch_id    TEXT NOT NULL REFERENCES member_batch(id),
+  locker_id   TEXT NOT NULL REFERENCES locker(id),
+  name        TEXT NOT NULL,
+  qty         INTEGER NOT NULL DEFAULT 1 CHECK (qty > 0),
+  status      TEXT NOT NULL DEFAULT 'stored' CHECK (status IN ('stored','retrieved')),
+  stored_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  retrieved_at TIMESTAMPTZ,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_bag_locker ON member_bag(locker_id);
+CREATE INDEX IF NOT EXISTS idx_bag_member ON member_bag(member_id);
+CREATE INDEX IF NOT EXISTS idx_bag_stored ON member_bag(locker_id, status);
+
+-- 取物凭据：手机 URL 令牌即能力凭证；每人每次补发产生新代数，旧凭据作废且不被批次更新复活
+CREATE TABLE IF NOT EXISTS credential (
+  id                    TEXT PRIMARY KEY,     -- CR_…
+  token                 TEXT NOT NULL UNIQUE, -- 手机可开凭据令牌（URL 中携带）
+  code                  TEXT NOT NULL UNIQUE, -- 6 位展示取件码
+  member_id             TEXT NOT NULL REFERENCES member(id),
+  batch_id              TEXT NOT NULL REFERENCES member_batch(id),
+  generation            INTEGER NOT NULL DEFAULT 1,
+  status                TEXT NOT NULL DEFAULT 'issued'
+                        CHECK (status IN ('issued','used','revoked','superseded')),
+  issue_kind            TEXT NOT NULL DEFAULT 'batch'
+                        CHECK (issue_kind IN ('single','batch','reissue','regenerate')),
+  issued_by             TEXT NOT NULL DEFAULT 'staff',
+  issued_at             TIMESTAMPTZ NOT NULL DEFAULT now(),
+  used_at               TIMESTAMPTZ,
+  revoked_at            TIMESTAMPTZ,
+  revoke_reason         TEXT NOT NULL DEFAULT '',
+  open_count            INTEGER NOT NULL DEFAULT 0,
+  last_open_at          TIMESTAMPTZ,
+  last_open_command_id  TEXT,
+  last_lock_command_id  TEXT,
+  created_at            TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (member_id, generation)
+);
+CREATE INDEX IF NOT EXISTS idx_cred_member ON credential(member_id);
+CREATE INDEX IF NOT EXISTS idx_cred_batch ON credential(batch_id);
+CREATE INDEX IF NOT EXISTS idx_cred_status ON credential(status);
+CREATE INDEX IF NOT EXISTS idx_cred_token ON credential(token);
+
+-- 凭据每次开门尝试审计：成功尝试必关联真实 device_command（member_open），拒绝尝试留痕但不产生指令
+CREATE TABLE IF NOT EXISTS credential_open (
+  id            BIGSERIAL PRIMARY KEY,
+  credential_id TEXT NOT NULL REFERENCES credential(id),
+  member_id     TEXT NOT NULL,
+  locker_id     TEXT NOT NULL,
+  attempt       TEXT NOT NULL DEFAULT 'open' CHECK (attempt IN ('open','close')),
+  outcome       TEXT NOT NULL,   -- opened | lock_dispatched | denied_used | denied_revoked | denied_superseded | denied_removed | denied_no_bag | not_found
+  command_id    TEXT,
+  detail        TEXT NOT NULL DEFAULT '',
+  latency_ms    INTEGER,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_copen_cred ON credential_open(credential_id);
+CREATE INDEX IF NOT EXISTS idx_copen_cmd ON credential_open(command_id);
 `;
 
 // 36 个柜格：A 区偏小件、B 区中件、C 区混合

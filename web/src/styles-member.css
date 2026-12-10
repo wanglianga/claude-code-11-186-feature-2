@@ -1,0 +1,149 @@
+/* feature-2：手机凭据页 + 站员会员批次面板样式（沿用 styles.css 设计令牌） */
+
+/* ---------------- 手机凭据页（移动端优先，4x CPU 降速 Chromium 实际打开） ---------------- */
+.phone-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: radial-gradient(1200px 600px at 50% -10%, #1d6fe0 0%, #0f2a43 55%, #0a1f33 100%);
+  display: flex;
+  justify-content: center;
+  padding: 0;
+}
+.phone-frame {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--gray-bg);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 60px rgba(0, 0, 0, .35);
+}
+.phone-topbar {
+  background: var(--navy);
+  color: #fff;
+  padding: 18px 20px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.phone-topbar .logo { font-size: 26px; }
+.phone-topbar .ttl { font-size: 19px; font-weight: 900; line-height: 1.2; }
+.phone-topbar .sub { font-size: 12.5px; opacity: .78; margin-top: 2px; }
+.phone-topbar .spacer { flex: 1; }
+.phone-ws { width: 10px; height: 10px; border-radius: 50%; background: #8a97a8; }
+.phone-ws[data-state="on"] { background: #37d68a; box-shadow: 0 0 8px #37d68a; }
+
+.phone-body { padding: 16px 16px 28px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.phone-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+.phone-card h2 { margin: 0 0 4px; font-size: 21px; color: var(--navy); }
+.phone-card .phone-card-sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+
+.phone-id-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.phone-id-cell { background: #f8fafd; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.phone-id-cell .k { font-size: 12.5px; color: var(--muted); }
+.phone-id-cell .v { font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 2px; word-break: break-all; }
+.phone-locker-big {
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(135deg, #e6f0fe, #f4f8ff);
+  border: 2px solid #b9d4f7; border-radius: 16px; padding: 14px 16px; margin: 12px 0;
+}
+.phone-locker-big .lid { font-size: 34px; font-weight: 900; color: var(--blue-dark); letter-spacing: 2px; }
+.phone-locker-big .lmeta { text-align: right; font-size: 13px; color: var(--muted); }
+
+.phone-bag-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 4px; }
+.phone-bag-row {
+  display: flex; align-items: center; gap: 10px; background: #f8fafd;
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 16px; font-weight: 700;
+}
+.phone-bag-row .qty { margin-left: auto; color: var(--blue-dark); }
+
+.phone-status {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
+  border-radius: 999px; font-size: 14px; font-weight: 800;
+}
+.phone-status[data-status="issued"] { background: var(--green-bg); color: #0f7a50; }
+.phone-status[data-status="used"] { background: #e8edf3; color: #475569; }
+.phone-status[data-status="revoked"] { background: var(--red-bg); color: #b32d2d; }
+.phone-status[data-status="superseded"] { background: var(--amber-bg); color: #a85f10; }
+
+.phone-steps { display: flex; gap: 6px; margin: 4px 0 12px; }
+.phone-step { flex: 1; height: 6px; border-radius: 99px; background: #e2e8f0; }
+.phone-step.on { background: var(--blue); }
+.phone-step.done { background: var(--green); }
+
+.phone-door-stage { text-align: center; padding: 6px 0 2px; }
+.phone-door-visual {
+  width: 150px; height: 190px; margin: 0 auto 12px; position: relative;
+  background: linear-gradient(180deg, #dce7f4, #b9cbe2);
+  border: 4px solid var(--navy-2); border-radius: 14px 14px 8px 8px; overflow: hidden;
+}
+.phone-door-visual .pd-label { position: absolute; top: 10px; left: 0; right: 0; font-size: 22px; font-weight: 900; color: var(--navy); z-index: 2; }
+.phone-door-panel {
+  position: absolute; inset: 0; background: linear-gradient(180deg, #163d61, #0f2a43);
+  transform-origin: left center; transition: transform .35s ease;
+  display: flex; align-items: center; justify-content: center; color: #cfe2f7; font-size: 15px; font-weight: 700;
+}
+.phone-door-visual[data-open="true"] .phone-door-panel { transform: perspective(700px) rotateY(-68deg); }
+.phone-door-panel .handle { position: absolute; right: 12px; top: 50%; width: 8px; height: 46px; background: #9fb6d2; border-radius: 4px; }
+
+.phone-door-state { font-size: 16px; font-weight: 800; padding: 10px 14px; border-radius: 12px; margin-bottom: 12px; }
+.phone-door-state[data-state="pending"] { background: var(--amber-bg); color: #a85f10; }
+.phone-door-state[data-state="confirmed"] { background: var(--green-bg); color: #0f7a50; }
+
+.phone-denied-box {
+  border: 2px solid #f0b4b4; background: var(--red-bg); color: #8f2424;
+  border-radius: 16px; padding: 16px; text-align: center;
+}
+.phone-denied-box .dicon { font-size: 40px; line-height: 1; }
+.phone-denied-box h3 { margin: 8px 0 6px; font-size: 20px; }
+.phone-denied-box p { margin: 0 0 14px; font-size: 14.5px; line-height: 1.55; }
+.phone-done-box {
+  border: 2px solid #9adcc0; background: var(--green-bg); color: #0c6b48;
+  border-radius: 16px; padding: 18px; text-align: center;
+}
+.phone-done-box .dicon { font-size: 44px; }
+.phone-done-box h3 { margin: 8px 0 6px; font-size: 21px; }
+.phone-done-box p { margin: 4px 0; font-size: 15px; line-height: 1.6; }
+.phone-meta { font-size: 12px; color: var(--muted); word-break: break-all; margin-top: 10px; text-align: left; }
+.phone-loading { text-align: center; padding: 60px 20px; color: var(--muted); font-size: 17px; }
+.phone-foot { text-align: center; font-size: 12px; color: #8aa0b8; padding: 4px 16px 18px; line-height: 1.6; }
+
+/* ---------------- 站员 · 会员凭据面板 ---------------- */
+.mp-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.mp-stat { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); }
+.mp-stat .k { font-size: 13px; color: var(--muted); }
+.mp-stat .v { font-size: 26px; font-weight: 900; color: var(--navy); margin-top: 2px; }
+.mp-stat .v.green { color: var(--green); } .mp-stat .v.amber { color: var(--amber); } .mp-stat .v.red { color: var(--red); } .mp-stat .v.blue { color: var(--blue); }
+
+.mp-batch-card { margin-bottom: 16px; }
+.mp-batch-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.mp-batch-head h3 { margin: 0; font-size: 19px; }
+.mp-batch-counts { display: flex; gap: 6px; flex-wrap: wrap; }
+.mp-batch-actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+
+.mp-table-wrap { max-height: 46vh; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+.mp-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 980px; }
+.mp-table th { position: sticky; top: 0; background: var(--navy); color: #fff; text-align: left; padding: 9px 10px; font-weight: 700; white-space: nowrap; z-index: 1; }
+.mp-table td { padding: 8px 10px; border-bottom: 1px solid #e6ecf3; vertical-align: middle; }
+.mp-table tr:nth-child(even) td { background: #f8fafd; }
+.mp-table tr[data-credential-status="revoked"] td { background: #fff5f5; }
+.mp-table tr[data-credential-status="superseded"] td { background: #fffaf2; }
+.mp-table tr[data-credential-status="used"] td { color: #5b6b7f; }
+.mp-link { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--blue-dark); text-decoration: none; word-break: break-all; }
+.mp-link:hover { text-decoration: underline; }
+.mp-row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.mp-btn { min-height: 30px; padding: 4px 10px; font-size: 12.5px; border-radius: 8px; border: 1.5px solid var(--line); background: #fff; color: var(--navy); font-weight: 700; }
+.mp-btn:hover { border-color: var(--blue); color: var(--blue); }
+.mp-btn.green { border-color: #9adcc0; color: #0f7a50; } .mp-btn.green:hover { background: var(--green-bg); }
+.mp-btn.red { border-color: #f0b4b4; color: #b32d2d; } .mp-btn.red:hover { background: var(--red-bg); }
+.mp-btn.amber { border-color: #f0d2a8; color: #a85f10; } .mp-btn.amber:hover { background: var(--amber-bg); }
+.mp-btn:disabled { opacity: .5; cursor: not-allowed; }
+.mp-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.mp-hint { font-size: 13px; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }

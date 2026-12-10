@@ -1,0 +1,3093 @@
+{
+  "meta": {
+    "task": "member-credential-acceptance",
+    "startedAt": "2026-12-10T03:40:20.851Z",
+    "finishedAt": "2026-12-10T03:45:04.947Z",
+    "durationMs": 284096,
+    "baseUrl": "http://127.0.0.1:8081",
+    "node": "v22.14.0",
+    "playwright": "1.49.1",
+    "chromium": "131.0.6778.33",
+    "cpuThrottlingRate": 4,
+    "headed": false,
+    "spawnedServer": true,
+    "rootPids": {
+      "staff": 10106,
+      "phone": 10186,
+      "touch": 10247
+    },
+    "throttlePages": [
+      {
+        "label": "staff-console",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "touch-kiosk",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "phone-main",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "phone-concurrent",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "cpu-bench-slow",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "deny-M0101-revoke",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "deny-M0310-removed",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "deny-M0102-used-reopen",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "deny-M0103-old",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "deny-M0201-batch-update-old",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "batch-M-0501",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "batch-M-0502",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "batch-M-0503",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "batch-M-0504",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "batch-M-0505",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "batch-M-0506",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "batch-M-0507",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      },
+      {
+        "label": "batch-M-0508",
+        "method": "Emulation.setCPUThrottlingRate",
+        "rate": 4
+      }
+    ],
+    "cpuBenchmark": {
+      "fastMs": 112.8,
+      "slowMs": 118.2,
+      "ratio": 1.05
+    }
+  },
+  "summary": {
+    "totalChecks": 37,
+    "passed": 37,
+    "failed": 0,
+    "allPass": true,
+    "pageErrors": [],
+    "massErrors": []
+  },
+  "performance": {
+    "individualIssue": [
+      {
+        "member": "M-0601",
+        "issueMs": 32,
+        "readyMs": 45,
+        "pass": true
+      },
+      {
+        "member": "M-0602",
+        "issueMs": 17,
+        "readyMs": 60,
+        "pass": true
+      },
+      {
+        "member": "M-0603",
+        "issueMs": 18,
+        "readyMs": 30,
+        "pass": true
+      }
+    ],
+    "selectFeedback": [
+      {
+        "ms": 91.9,
+        "action": "locker-select"
+      },
+      {
+        "ms": 104.9,
+        "action": "locker-select"
+      },
+      {
+        "ms": 94.9,
+        "action": "locker-select"
+      },
+      {
+        "ms": 98.3,
+        "action": "locker-select"
+      },
+      {
+        "ms": 19.7,
+        "action": "locker-select"
+      },
+      {
+        "ms": 77.4,
+        "action": "locker-select"
+      },
+      {
+        "ms": 75.3,
+        "action": "locker-select"
+      },
+      {
+        "ms": 72.2,
+        "action": "locker-select"
+      }
+    ],
+    "selectWall": [
+      {
+        "cell": "C-07",
+        "wallMs": 595
+      },
+      {
+        "cell": "C-08",
+        "wallMs": 604
+      },
+      {
+        "cell": "C-09",
+        "wallMs": 591
+      },
+      {
+        "cell": "C-10",
+        "wallMs": 502
+      },
+      {
+        "cell": "C-11",
+        "wallMs": 679
+      },
+      {
+        "cell": "C-12",
+        "wallMs": 485
+      },
+      {
+        "cell": "C-08",
+        "wallMs": 393
+      },
+      {
+        "cell": "C-09",
+        "wallMs": 487
+      }
+    ],
+    "statusApiMs": 19,
+    "statusUiMs": 271.8,
+    "batchConfirmOpenMs": 1987,
+    "batchConfirmLockMs": 1606,
+    "cpuBenchmark": {
+      "fastMs": 112.8,
+      "slowMs": 118.2,
+      "ratio": 1.05
+    },
+    "statusUiWallMs": 1755,
+    "statusUi": {
+      "mountToRowsMs": 271.8,
+      "rows": 120,
+      "at": "2026-12-10T03:40:33.072Z"
+    },
+    "selectGate": {
+      "total": 8,
+      "passCount150": 8,
+      "medianMs": 84.7,
+      "maxMs": 104.9,
+      "thresholdMs": 150
+    },
+    "statusApiFinalMs": 85
+  },
+  "scenario": {
+    "cycleLog": [
+      {
+        "memberId": "M-0102-special",
+        "label": "M-0102-special",
+        "ok": true,
+        "openMs": 2994,
+        "totalMs": 3895,
+        "released": false,
+        "cell": "A-01"
+      },
+      {
+        "memberId": "M-0104-concurrent",
+        "label": "M-0104-concurrent",
+        "ok": true,
+        "openMs": 6406,
+        "totalMs": 7996,
+        "released": false,
+        "cell": "A-01"
+      },
+      {
+        "memberId": "M-0103-new",
+        "label": "M-0103-new",
+        "ok": true,
+        "openMs": 1496,
+        "totalMs": 2309,
+        "released": false,
+        "cell": "A-01"
+      },
+      {
+        "memberId": "M-0501",
+        "ok": true,
+        "released": true,
+        "cell": "B-09",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0502",
+        "ok": true,
+        "released": true,
+        "cell": "B-09",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0503",
+        "ok": true,
+        "released": true,
+        "cell": "B-09",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0504",
+        "ok": true,
+        "released": true,
+        "cell": "B-09",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0505",
+        "ok": true,
+        "released": true,
+        "cell": "B-10",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0506",
+        "ok": true,
+        "released": true,
+        "cell": "B-10",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0507",
+        "ok": true,
+        "released": true,
+        "cell": "B-10",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0508",
+        "ok": true,
+        "released": true,
+        "cell": "B-10",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0105",
+        "label": "M-0105",
+        "ok": true,
+        "openMs": 791,
+        "totalMs": 1294,
+        "released": false,
+        "cell": "A-02"
+      },
+      {
+        "memberId": "M-0106",
+        "label": "M-0106",
+        "ok": true,
+        "openMs": 620,
+        "totalMs": 1303,
+        "released": false,
+        "cell": "A-02"
+      },
+      {
+        "memberId": "M-0107",
+        "label": "M-0107",
+        "ok": true,
+        "openMs": 607,
+        "totalMs": 1211,
+        "released": false,
+        "cell": "A-02"
+      },
+      {
+        "memberId": "M-0108",
+        "label": "M-0108",
+        "ok": true,
+        "openMs": 612,
+        "totalMs": 1205,
+        "released": true,
+        "cell": "A-02"
+      },
+      {
+        "memberId": "M-0109",
+        "label": "M-0109",
+        "ok": true,
+        "openMs": 898,
+        "totalMs": 1409,
+        "released": false,
+        "cell": "A-03"
+      },
+      {
+        "memberId": "M-0110",
+        "label": "M-0110",
+        "ok": true,
+        "openMs": 805,
+        "totalMs": 1323,
+        "released": false,
+        "cell": "A-03"
+      },
+      {
+        "memberId": "M-0111",
+        "label": "M-0111",
+        "ok": true,
+        "openMs": 877,
+        "totalMs": 1682,
+        "released": false,
+        "cell": "A-03"
+      },
+      {
+        "memberId": "M-0112",
+        "label": "M-0112",
+        "ok": true,
+        "openMs": 895,
+        "totalMs": 1414,
+        "released": true,
+        "cell": "A-03"
+      },
+      {
+        "memberId": "M-0113",
+        "label": "M-0113",
+        "ok": true,
+        "openMs": 705,
+        "totalMs": 1293,
+        "released": false,
+        "cell": "A-04"
+      },
+      {
+        "memberId": "M-0114",
+        "label": "M-0114",
+        "ok": true,
+        "openMs": 883,
+        "totalMs": 1493,
+        "released": false,
+        "cell": "A-04"
+      },
+      {
+        "memberId": "M-0115",
+        "label": "M-0115",
+        "ok": true,
+        "openMs": 505,
+        "totalMs": 917,
+        "released": false,
+        "cell": "A-04"
+      },
+      {
+        "memberId": "M-0116",
+        "label": "M-0116",
+        "ok": true,
+        "openMs": 700,
+        "totalMs": 1110,
+        "released": true,
+        "cell": "A-04"
+      },
+      {
+        "memberId": "M-0117",
+        "label": "M-0117",
+        "ok": true,
+        "openMs": 792,
+        "totalMs": 1481,
+        "released": false,
+        "cell": "A-05"
+      },
+      {
+        "memberId": "M-0118",
+        "label": "M-0118",
+        "ok": true,
+        "openMs": 901,
+        "totalMs": 1311,
+        "released": false,
+        "cell": "A-05"
+      },
+      {
+        "memberId": "M-0119",
+        "label": "M-0119",
+        "ok": true,
+        "openMs": 720,
+        "totalMs": 1316,
+        "released": false,
+        "cell": "A-05"
+      },
+      {
+        "memberId": "M-0120",
+        "label": "M-0120",
+        "ok": true,
+        "openMs": 585,
+        "totalMs": 997,
+        "released": false,
+        "cell": "A-05"
+      },
+      {
+        "memberId": "M-0201",
+        "label": "M-0201",
+        "ok": true,
+        "openMs": 508,
+        "totalMs": 919,
+        "released": false,
+        "cell": "A-06"
+      },
+      {
+        "memberId": "M-0202",
+        "label": "M-0202",
+        "ok": true,
+        "openMs": 896,
+        "totalMs": 1496,
+        "released": false,
+        "cell": "A-06"
+      },
+      {
+        "memberId": "M-0203",
+        "label": "M-0203",
+        "ok": true,
+        "openMs": 1002,
+        "totalMs": 1814,
+        "released": false,
+        "cell": "A-06"
+      },
+      {
+        "memberId": "M-0204",
+        "label": "M-0204",
+        "ok": true,
+        "openMs": 809,
+        "totalMs": 1408,
+        "released": true,
+        "cell": "A-06"
+      },
+      {
+        "memberId": "M-0205",
+        "label": "M-0205",
+        "ok": true,
+        "openMs": 798,
+        "totalMs": 1386,
+        "released": false,
+        "cell": "A-07"
+      },
+      {
+        "memberId": "M-0206",
+        "label": "M-0206",
+        "ok": true,
+        "openMs": 983,
+        "totalMs": 1593,
+        "released": false,
+        "cell": "A-07"
+      },
+      {
+        "memberId": "M-0207",
+        "label": "M-0207",
+        "ok": true,
+        "openMs": 619,
+        "totalMs": 1198,
+        "released": false,
+        "cell": "A-07"
+      },
+      {
+        "memberId": "M-0208",
+        "label": "M-0208",
+        "ok": true,
+        "openMs": 607,
+        "totalMs": 1105,
+        "released": true,
+        "cell": "A-07"
+      },
+      {
+        "memberId": "M-0209",
+        "label": "M-0209",
+        "ok": true,
+        "openMs": 515,
+        "totalMs": 1117,
+        "released": false,
+        "cell": "A-08"
+      },
+      {
+        "memberId": "M-0210",
+        "label": "M-0210",
+        "ok": true,
+        "openMs": 776,
+        "totalMs": 1386,
+        "released": false,
+        "cell": "A-08"
+      },
+      {
+        "memberId": "M-0211",
+        "label": "M-0211",
+        "ok": true,
+        "openMs": 891,
+        "totalMs": 1507,
+        "released": false,
+        "cell": "A-08"
+      },
+      {
+        "memberId": "M-0212",
+        "label": "M-0212",
+        "ok": true,
+        "openMs": 809,
+        "totalMs": 1296,
+        "released": true,
+        "cell": "A-08"
+      },
+      {
+        "memberId": "M-0213",
+        "label": "M-0213",
+        "ok": true,
+        "openMs": 820,
+        "totalMs": 1413,
+        "released": false,
+        "cell": "A-09"
+      },
+      {
+        "memberId": "M-0214",
+        "label": "M-0214",
+        "ok": true,
+        "openMs": 878,
+        "totalMs": 2089,
+        "released": false,
+        "cell": "A-09"
+      },
+      {
+        "memberId": "M-0215",
+        "label": "M-0215",
+        "ok": true,
+        "openMs": 968,
+        "totalMs": 1475,
+        "released": false,
+        "cell": "A-09"
+      },
+      {
+        "memberId": "M-0216",
+        "label": "M-0216",
+        "ok": true,
+        "openMs": 895,
+        "totalMs": 1770,
+        "released": true,
+        "cell": "A-09"
+      },
+      {
+        "memberId": "M-0217",
+        "label": "M-0217",
+        "ok": true,
+        "openMs": 600,
+        "totalMs": 1006,
+        "released": false,
+        "cell": "A-10"
+      },
+      {
+        "memberId": "M-0218",
+        "label": "M-0218",
+        "ok": true,
+        "openMs": 411,
+        "totalMs": 918,
+        "released": false,
+        "cell": "A-10"
+      },
+      {
+        "memberId": "M-0219",
+        "label": "M-0219",
+        "ok": true,
+        "openMs": 582,
+        "totalMs": 986,
+        "released": false,
+        "cell": "A-10"
+      },
+      {
+        "memberId": "M-0220",
+        "label": "M-0220",
+        "ok": true,
+        "openMs": 803,
+        "totalMs": 1213,
+        "released": true,
+        "cell": "A-10"
+      },
+      {
+        "memberId": "M-0301",
+        "label": "M-0301",
+        "ok": true,
+        "openMs": 521,
+        "totalMs": 1120,
+        "released": false,
+        "cell": "A-11"
+      },
+      {
+        "memberId": "M-0302",
+        "label": "M-0302",
+        "ok": true,
+        "openMs": 1007,
+        "totalMs": 1516,
+        "released": false,
+        "cell": "A-11"
+      },
+      {
+        "memberId": "M-0303",
+        "label": "M-0303",
+        "ok": true,
+        "openMs": 575,
+        "totalMs": 1087,
+        "released": false,
+        "cell": "A-11"
+      },
+      {
+        "memberId": "M-0304",
+        "label": "M-0304",
+        "ok": true,
+        "openMs": 495,
+        "totalMs": 1385,
+        "released": true,
+        "cell": "A-11"
+      },
+      {
+        "memberId": "M-0305",
+        "label": "M-0305",
+        "ok": true,
+        "openMs": 1205,
+        "totalMs": 1694,
+        "released": false,
+        "cell": "A-12"
+      },
+      {
+        "memberId": "M-0306",
+        "label": "M-0306",
+        "ok": true,
+        "openMs": 706,
+        "totalMs": 1288,
+        "released": false,
+        "cell": "A-12"
+      },
+      {
+        "memberId": "M-0307",
+        "label": "M-0307",
+        "ok": true,
+        "openMs": 1190,
+        "totalMs": 2100,
+        "released": false,
+        "cell": "A-12"
+      },
+      {
+        "memberId": "M-0308",
+        "label": "M-0308",
+        "ok": true,
+        "openMs": 999,
+        "totalMs": 1516,
+        "released": true,
+        "cell": "A-12"
+      },
+      {
+        "memberId": "M-0309",
+        "label": "M-0309",
+        "ok": true,
+        "openMs": 814,
+        "totalMs": 1620,
+        "released": false,
+        "cell": "B-01"
+      },
+      {
+        "memberId": "M-0311",
+        "label": "M-0311",
+        "ok": true,
+        "openMs": 993,
+        "totalMs": 1515,
+        "released": false,
+        "cell": "B-01"
+      },
+      {
+        "memberId": "M-0312",
+        "label": "M-0312",
+        "ok": true,
+        "openMs": 511,
+        "totalMs": 1123,
+        "released": false,
+        "cell": "B-01"
+      },
+      {
+        "memberId": "M-0313",
+        "label": "M-0313",
+        "ok": true,
+        "openMs": 819,
+        "totalMs": 1501,
+        "released": false,
+        "cell": "B-02"
+      },
+      {
+        "memberId": "M-0314",
+        "label": "M-0314",
+        "ok": true,
+        "openMs": 998,
+        "totalMs": 1499,
+        "released": false,
+        "cell": "B-02"
+      },
+      {
+        "memberId": "M-0315",
+        "label": "M-0315",
+        "ok": true,
+        "openMs": 913,
+        "totalMs": 1512,
+        "released": false,
+        "cell": "B-02"
+      },
+      {
+        "memberId": "M-0316",
+        "label": "M-0316",
+        "ok": true,
+        "openMs": 905,
+        "totalMs": 1517,
+        "released": true,
+        "cell": "B-02"
+      },
+      {
+        "memberId": "M-0317",
+        "label": "M-0317",
+        "ok": true,
+        "openMs": 1294,
+        "totalMs": 1977,
+        "released": false,
+        "cell": "B-03"
+      },
+      {
+        "memberId": "M-0318",
+        "label": "M-0318",
+        "ok": true,
+        "openMs": 1804,
+        "totalMs": 2582,
+        "released": false,
+        "cell": "B-03"
+      },
+      {
+        "memberId": "M-0319",
+        "label": "M-0319",
+        "ok": true,
+        "openMs": 1003,
+        "totalMs": 1603,
+        "released": false,
+        "cell": "B-03"
+      },
+      {
+        "memberId": "M-0320",
+        "label": "M-0320",
+        "ok": true,
+        "openMs": 703,
+        "totalMs": 1593,
+        "released": true,
+        "cell": "B-03"
+      },
+      {
+        "memberId": "M-0401",
+        "label": "M-0401",
+        "ok": true,
+        "openMs": 1074,
+        "totalMs": 1787,
+        "released": false,
+        "cell": "B-04"
+      },
+      {
+        "memberId": "M-0402",
+        "label": "M-0402",
+        "ok": true,
+        "openMs": 776,
+        "totalMs": 1374,
+        "released": false,
+        "cell": "B-04"
+      },
+      {
+        "memberId": "M-0403",
+        "label": "M-0403",
+        "ok": true,
+        "openMs": 515,
+        "totalMs": 1210,
+        "released": false,
+        "cell": "B-04"
+      },
+      {
+        "memberId": "M-0404",
+        "label": "M-0404",
+        "ok": true,
+        "openMs": 622,
+        "totalMs": 1214,
+        "released": true,
+        "cell": "B-04"
+      },
+      {
+        "memberId": "M-0405",
+        "label": "M-0405",
+        "ok": true,
+        "openMs": 1225,
+        "totalMs": 2112,
+        "released": false,
+        "cell": "B-05"
+      },
+      {
+        "memberId": "M-0406",
+        "label": "M-0406",
+        "ok": true,
+        "openMs": 887,
+        "totalMs": 1400,
+        "released": false,
+        "cell": "B-05"
+      },
+      {
+        "memberId": "M-0407",
+        "label": "M-0407",
+        "ok": true,
+        "openMs": 892,
+        "totalMs": 1486,
+        "released": false,
+        "cell": "B-05"
+      },
+      {
+        "memberId": "M-0408",
+        "label": "M-0408",
+        "ok": true,
+        "openMs": 780,
+        "totalMs": 1481,
+        "released": true,
+        "cell": "B-05"
+      },
+      {
+        "memberId": "M-0409",
+        "label": "M-0409",
+        "ok": true,
+        "openMs": 599,
+        "totalMs": 895,
+        "released": false,
+        "cell": "B-06"
+      },
+      {
+        "memberId": "M-0410",
+        "label": "M-0410",
+        "ok": true,
+        "openMs": 496,
+        "totalMs": 1000,
+        "released": false,
+        "cell": "B-06"
+      },
+      {
+        "memberId": "M-0411",
+        "label": "M-0411",
+        "ok": true,
+        "openMs": 591,
+        "totalMs": 1199,
+        "released": false,
+        "cell": "B-06"
+      },
+      {
+        "memberId": "M-0412",
+        "label": "M-0412",
+        "ok": true,
+        "openMs": 1215,
+        "totalMs": 1709,
+        "released": true,
+        "cell": "B-06"
+      },
+      {
+        "memberId": "M-0413",
+        "label": "M-0413",
+        "ok": true,
+        "openMs": 508,
+        "totalMs": 913,
+        "released": false,
+        "cell": "B-07"
+      },
+      {
+        "memberId": "M-0414",
+        "label": "M-0414",
+        "ok": true,
+        "openMs": 591,
+        "totalMs": 1001,
+        "released": false,
+        "cell": "B-07"
+      },
+      {
+        "memberId": "M-0415",
+        "label": "M-0415",
+        "ok": true,
+        "openMs": 600,
+        "totalMs": 1113,
+        "released": false,
+        "cell": "B-07"
+      },
+      {
+        "memberId": "M-0416",
+        "label": "M-0416",
+        "ok": true,
+        "openMs": 990,
+        "totalMs": 1515,
+        "released": true,
+        "cell": "B-07"
+      },
+      {
+        "memberId": "M-0417",
+        "label": "M-0417",
+        "ok": true,
+        "openMs": 992,
+        "totalMs": 1608,
+        "released": false,
+        "cell": "B-08"
+      },
+      {
+        "memberId": "M-0418",
+        "label": "M-0418",
+        "ok": true,
+        "openMs": 485,
+        "totalMs": 894,
+        "released": false,
+        "cell": "B-08"
+      },
+      {
+        "memberId": "M-0419",
+        "label": "M-0419",
+        "ok": true,
+        "openMs": 1004,
+        "totalMs": 1497,
+        "released": false,
+        "cell": "B-08"
+      },
+      {
+        "memberId": "M-0420",
+        "label": "M-0420",
+        "ok": true,
+        "openMs": 791,
+        "totalMs": 1288,
+        "released": true,
+        "cell": "B-08"
+      },
+      {
+        "memberId": "M-0509",
+        "label": "M-0509",
+        "ok": true,
+        "openMs": 996,
+        "totalMs": 1915,
+        "released": false,
+        "cell": "B-11"
+      },
+      {
+        "memberId": "M-0510",
+        "label": "M-0510",
+        "ok": true,
+        "openMs": 894,
+        "totalMs": 2226,
+        "released": false,
+        "cell": "B-11"
+      },
+      {
+        "memberId": "M-0511",
+        "label": "M-0511",
+        "ok": true,
+        "openMs": 857,
+        "totalMs": 1170,
+        "released": false,
+        "cell": "B-11"
+      },
+      {
+        "memberId": "M-0512",
+        "label": "M-0512",
+        "ok": true,
+        "openMs": 824,
+        "totalMs": 1512,
+        "released": true,
+        "cell": "B-11"
+      },
+      {
+        "memberId": "M-0513",
+        "label": "M-0513",
+        "ok": true,
+        "openMs": 902,
+        "totalMs": 1512,
+        "released": false,
+        "cell": "B-12"
+      },
+      {
+        "memberId": "M-0514",
+        "label": "M-0514",
+        "ok": true,
+        "openMs": 1009,
+        "totalMs": 1915,
+        "released": false,
+        "cell": "B-12"
+      },
+      {
+        "memberId": "M-0515",
+        "label": "M-0515",
+        "ok": true,
+        "openMs": 1009,
+        "totalMs": 1716,
+        "released": false,
+        "cell": "B-12"
+      },
+      {
+        "memberId": "M-0516",
+        "label": "M-0516",
+        "ok": true,
+        "openMs": 900,
+        "totalMs": 1419,
+        "released": true,
+        "cell": "B-12"
+      },
+      {
+        "memberId": "M-0517",
+        "label": "M-0517",
+        "ok": true,
+        "openMs": 712,
+        "totalMs": 1295,
+        "released": false,
+        "cell": "C-01"
+      },
+      {
+        "memberId": "M-0518",
+        "label": "M-0518",
+        "ok": true,
+        "openMs": 715,
+        "totalMs": 1208,
+        "released": false,
+        "cell": "C-01"
+      },
+      {
+        "memberId": "M-0519",
+        "label": "M-0519",
+        "ok": true,
+        "openMs": 695,
+        "totalMs": 1198,
+        "released": false,
+        "cell": "C-01"
+      },
+      {
+        "memberId": "M-0520",
+        "label": "M-0520",
+        "ok": true,
+        "openMs": 816,
+        "totalMs": 1416,
+        "released": true,
+        "cell": "C-01"
+      },
+      {
+        "memberId": "M-0601",
+        "label": "M-0601",
+        "ok": true,
+        "openMs": 1004,
+        "totalMs": 1699,
+        "released": false,
+        "cell": "C-02"
+      },
+      {
+        "memberId": "M-0602",
+        "label": "M-0602",
+        "ok": true,
+        "openMs": 806,
+        "totalMs": 1406,
+        "released": false,
+        "cell": "C-02"
+      },
+      {
+        "memberId": "M-0603",
+        "label": "M-0603",
+        "ok": true,
+        "openMs": 696,
+        "totalMs": 1213,
+        "released": false,
+        "cell": "C-02"
+      },
+      {
+        "memberId": "M-0604",
+        "label": "M-0604",
+        "ok": true,
+        "openMs": 687,
+        "totalMs": 1291,
+        "released": true,
+        "cell": "C-02"
+      },
+      {
+        "memberId": "M-0605",
+        "label": "M-0605",
+        "ok": true,
+        "openMs": 1086,
+        "totalMs": 1686,
+        "released": false,
+        "cell": "C-03"
+      },
+      {
+        "memberId": "M-0606",
+        "label": "M-0606",
+        "ok": true,
+        "openMs": 684,
+        "totalMs": 1095,
+        "released": false,
+        "cell": "C-03"
+      },
+      {
+        "memberId": "M-0607",
+        "label": "M-0607",
+        "ok": true,
+        "openMs": 696,
+        "totalMs": 1285,
+        "released": false,
+        "cell": "C-03"
+      },
+      {
+        "memberId": "M-0608",
+        "label": "M-0608",
+        "ok": true,
+        "openMs": 605,
+        "totalMs": 1206,
+        "released": true,
+        "cell": "C-03"
+      },
+      {
+        "memberId": "M-0609",
+        "label": "M-0609",
+        "ok": true,
+        "openMs": 710,
+        "totalMs": 1415,
+        "released": false,
+        "cell": "C-04"
+      },
+      {
+        "memberId": "M-0610",
+        "label": "M-0610",
+        "ok": true,
+        "openMs": 594,
+        "totalMs": 1085,
+        "released": false,
+        "cell": "C-04"
+      },
+      {
+        "memberId": "M-0611",
+        "label": "M-0611",
+        "ok": true,
+        "openMs": 400,
+        "totalMs": 705,
+        "released": false,
+        "cell": "C-04"
+      },
+      {
+        "memberId": "M-0612",
+        "label": "M-0612",
+        "ok": true,
+        "openMs": 697,
+        "totalMs": 1195,
+        "released": true,
+        "cell": "C-04"
+      },
+      {
+        "memberId": "M-0613",
+        "label": "M-0613",
+        "ok": true,
+        "openMs": 599,
+        "totalMs": 1117,
+        "released": false,
+        "cell": "C-05"
+      },
+      {
+        "memberId": "M-0614",
+        "label": "M-0614",
+        "ok": true,
+        "openMs": 679,
+        "totalMs": 1163,
+        "released": false,
+        "cell": "C-05"
+      },
+      {
+        "memberId": "M-0615",
+        "label": "M-0615",
+        "ok": true,
+        "openMs": 788,
+        "totalMs": 1408,
+        "released": false,
+        "cell": "C-05"
+      },
+      {
+        "memberId": "M-0616",
+        "label": "M-0616",
+        "ok": true,
+        "openMs": 506,
+        "totalMs": 1008,
+        "released": true,
+        "cell": "C-05"
+      },
+      {
+        "memberId": "M-0617",
+        "label": "M-0617",
+        "ok": true,
+        "openMs": 494,
+        "totalMs": 895,
+        "released": false,
+        "cell": "C-06"
+      },
+      {
+        "memberId": "M-0618",
+        "label": "M-0618",
+        "ok": true,
+        "openMs": 494,
+        "totalMs": 898,
+        "released": false,
+        "cell": "C-06"
+      },
+      {
+        "memberId": "M-0619",
+        "label": "M-0619",
+        "ok": true,
+        "openMs": 386,
+        "totalMs": 796,
+        "released": false,
+        "cell": "C-06"
+      },
+      {
+        "memberId": "M-0620",
+        "label": "M-0620",
+        "ok": true,
+        "openMs": 594,
+        "totalMs": 996,
+        "released": true,
+        "cell": "C-06"
+      }
+    ],
+    "denialLog": [
+      {
+        "label": "M0101-revoke",
+        "expectedCode": "CREDENTIAL_REVOKED",
+        "initialCode": "CREDENTIAL_REVOKED",
+        "recheckCode": "CREDENTIAL_REVOKED"
+      },
+      {
+        "label": "M0101-revoke-api",
+        "nodeStatus": 409,
+        "nodeCode": "CREDENTIAL_REVOKED"
+      },
+      {
+        "label": "M0310-removed",
+        "expectedCode": "CREDENTIAL_REVOKED",
+        "initialCode": "CREDENTIAL_REVOKED",
+        "recheckCode": "CREDENTIAL_REVOKED"
+      },
+      {
+        "label": "M0310-removed-api",
+        "nodeStatus": 409,
+        "nodeCode": "CREDENTIAL_REVOKED"
+      },
+      {
+        "label": "M0102-used-reopen",
+        "expectedCode": "CREDENTIAL_USED",
+        "initialCode": "CREDENTIAL_USED",
+        "recheckCode": "CREDENTIAL_USED"
+      },
+      {
+        "label": "M0102-used-api",
+        "nodeStatus": 409,
+        "nodeCode": "CREDENTIAL_USED"
+      },
+      {
+        "label": "M0103-old",
+        "expectedCode": "CREDENTIAL_SUPERSEDED",
+        "initialCode": "CREDENTIAL_SUPERSEDED",
+        "recheckCode": "CREDENTIAL_SUPERSEDED"
+      },
+      {
+        "label": "M0103-reissue-old-api",
+        "nodeStatus": 409,
+        "nodeCode": "CREDENTIAL_SUPERSEDED"
+      },
+      {
+        "label": "M0201-batch-update-old",
+        "expectedCode": "CREDENTIAL_SUPERSEDED",
+        "initialCode": "CREDENTIAL_SUPERSEDED",
+        "recheckCode": "CREDENTIAL_SUPERSEDED"
+      },
+      {
+        "label": "M0201-batch-update-old-api",
+        "nodeStatus": 409,
+        "nodeCode": "CREDENTIAL_SUPERSEDED"
+      },
+      {
+        "label": "M0405-reissue-old-api",
+        "nodeStatus": 409,
+        "nodeCode": "CREDENTIAL_SUPERSEDED"
+      }
+    ],
+    "staffIssueFeedback": [
+      {
+        "n": 1,
+        "iter": 0,
+        "action": "member-batch-issue",
+        "ms": 194.3
+      },
+      {
+        "n": 2,
+        "iter": 0,
+        "action": "member-issue",
+        "ms": 115.1
+      },
+      {
+        "n": 3,
+        "iter": 0,
+        "action": "member-batch-regenerate",
+        "ms": 81.8
+      }
+    ],
+    "selectFeedbackAll": [
+      {
+        "n": 1,
+        "iter": 0,
+        "action": "locker-select",
+        "ms": 91.9
+      },
+      {
+        "n": 2,
+        "iter": 0,
+        "action": "locker-select",
+        "ms": 104.9
+      },
+      {
+        "n": 3,
+        "iter": 0,
+        "action": "locker-select",
+        "ms": 94.9
+      },
+      {
+        "n": 4,
+        "iter": 0,
+        "action": "locker-select",
+        "ms": 98.3
+      },
+      {
+        "n": 5,
+        "iter": 0,
+        "action": "locker-select",
+        "ms": 19.7
+      },
+      {
+        "n": 6,
+        "iter": 0,
+        "action": "locker-select",
+        "ms": 77.4
+      },
+      {
+        "n": 7,
+        "iter": 0,
+        "action": "locker-select",
+        "ms": 75.3
+      },
+      {
+        "n": 8,
+        "iter": 0,
+        "action": "locker-select",
+        "ms": 72.2
+      },
+      {
+        "n": 9,
+        "iter": 0,
+        "action": "locker-select",
+        "ms": 79
+      }
+    ]
+  },
+  "dbCheck": {
+    "members": [
+      {
+        "status": "active",
+        "n": 1
+      },
+      {
+        "status": "picked",
+        "n": 118
+      },
+      {
+        "status": "removed",
+        "n": 1
+      }
+    ],
+    "credentials": [
+      {
+        "status": "revoked",
+        "n": 2,
+        "max_gen": 1
+      },
+      {
+        "status": "superseded",
+        "n": 22,
+        "max_gen": 1
+      },
+      {
+        "status": "used",
+        "n": 118,
+        "max_gen": 2
+      }
+    ],
+    "bags": [
+      {
+        "status": "retrieved",
+        "n": 118
+      },
+      {
+        "status": "stored",
+        "n": 2
+      }
+    ],
+    "lockers": [
+      {
+        "status": "free",
+        "n": 34
+      },
+      {
+        "status": "occupied",
+        "n": 2
+      }
+    ],
+    "memberCommands": [
+      {
+        "stage": "member_lock",
+        "status": "confirmed",
+        "n": 118
+      },
+      {
+        "stage": "member_open",
+        "status": "confirmed",
+        "n": 118
+      }
+    ],
+    "openOutcomes": [
+      {
+        "outcome": "denied_revoked",
+        "n": 4
+      },
+      {
+        "outcome": "denied_superseded",
+        "n": 5
+      },
+      {
+        "outcome": "denied_used",
+        "n": 2
+      },
+      {
+        "outcome": "lock_dispatched",
+        "n": 118
+      },
+      {
+        "outcome": "opened",
+        "n": 118
+      }
+    ],
+    "orphanOpened": 0,
+    "untracedMemberOpens": 0,
+    "deniedWithCommand": 0,
+    "usedCredentials": 118,
+    "confirmedMemberOpen": 118,
+    "confirmedMemberLock": 118,
+    "storedCells": [
+      {
+        "id": "A-01",
+        "item_count": 1,
+        "bags": 1
+      },
+      {
+        "id": "B-01",
+        "item_count": 1,
+        "bags": 1
+      }
+    ]
+  },
+  "recordsCheck": {
+    "generatedAt": "2026-12-10T03:45:04.947Z",
+    "db": {
+      "members": [
+        {
+          "status": "active",
+          "n": 1
+        },
+        {
+          "status": "picked",
+          "n": 118
+        },
+        {
+          "status": "removed",
+          "n": 1
+        }
+      ],
+      "credentials": [
+        {
+          "status": "revoked",
+          "n": 2,
+          "max_gen": 1
+        },
+        {
+          "status": "superseded",
+          "n": 22,
+          "max_gen": 1
+        },
+        {
+          "status": "used",
+          "n": 118,
+          "max_gen": 2
+        }
+      ],
+      "bags": [
+        {
+          "status": "retrieved",
+          "n": 118
+        },
+        {
+          "status": "stored",
+          "n": 2
+        }
+      ],
+      "lockers": [
+        {
+          "status": "free",
+          "n": 34
+        },
+        {
+          "status": "occupied",
+          "n": 2
+        }
+      ],
+      "memberCommands": [
+        {
+          "stage": "member_lock",
+          "status": "confirmed",
+          "n": 118
+        },
+        {
+          "stage": "member_open",
+          "status": "confirmed",
+          "n": 118
+        }
+      ],
+      "openOutcomes": [
+        {
+          "outcome": "denied_revoked",
+          "n": 4
+        },
+        {
+          "outcome": "denied_superseded",
+          "n": 5
+        },
+        {
+          "outcome": "denied_used",
+          "n": 2
+        },
+        {
+          "outcome": "lock_dispatched",
+          "n": 118
+        },
+        {
+          "outcome": "opened",
+          "n": 118
+        }
+      ],
+      "orphanOpened": 0,
+      "untracedMemberOpens": 0,
+      "deniedWithCommand": 0,
+      "usedCredentials": 118,
+      "confirmedMemberOpen": 118,
+      "confirmedMemberLock": 118,
+      "storedCells": [
+        {
+          "id": "A-01",
+          "item_count": 1,
+          "bags": 1
+        },
+        {
+          "id": "B-01",
+          "item_count": 1,
+          "bags": 1
+        }
+      ]
+    },
+    "uiCycleCount": 118,
+    "cycleLog": [
+      {
+        "memberId": "M-0102-special",
+        "label": "M-0102-special",
+        "ok": true,
+        "openMs": 2994,
+        "totalMs": 3895,
+        "released": false,
+        "cell": "A-01"
+      },
+      {
+        "memberId": "M-0104-concurrent",
+        "label": "M-0104-concurrent",
+        "ok": true,
+        "openMs": 6406,
+        "totalMs": 7996,
+        "released": false,
+        "cell": "A-01"
+      },
+      {
+        "memberId": "M-0103-new",
+        "label": "M-0103-new",
+        "ok": true,
+        "openMs": 1496,
+        "totalMs": 2309,
+        "released": false,
+        "cell": "A-01"
+      },
+      {
+        "memberId": "M-0501",
+        "ok": true,
+        "released": true,
+        "cell": "B-09",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0502",
+        "ok": true,
+        "released": true,
+        "cell": "B-09",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0503",
+        "ok": true,
+        "released": true,
+        "cell": "B-09",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0504",
+        "ok": true,
+        "released": true,
+        "cell": "B-09",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0505",
+        "ok": true,
+        "released": true,
+        "cell": "B-10",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0506",
+        "ok": true,
+        "released": true,
+        "cell": "B-10",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0507",
+        "ok": true,
+        "released": true,
+        "cell": "B-10",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0508",
+        "ok": true,
+        "released": true,
+        "cell": "B-10",
+        "phase": "batch-confirm"
+      },
+      {
+        "memberId": "M-0105",
+        "label": "M-0105",
+        "ok": true,
+        "openMs": 791,
+        "totalMs": 1294,
+        "released": false,
+        "cell": "A-02"
+      },
+      {
+        "memberId": "M-0106",
+        "label": "M-0106",
+        "ok": true,
+        "openMs": 620,
+        "totalMs": 1303,
+        "released": false,
+        "cell": "A-02"
+      },
+      {
+        "memberId": "M-0107",
+        "label": "M-0107",
+        "ok": true,
+        "openMs": 607,
+        "totalMs": 1211,
+        "released": false,
+        "cell": "A-02"
+      },
+      {
+        "memberId": "M-0108",
+        "label": "M-0108",
+        "ok": true,
+        "openMs": 612,
+        "totalMs": 1205,
+        "released": true,
+        "cell": "A-02"
+      },
+      {
+        "memberId": "M-0109",
+        "label": "M-0109",
+        "ok": true,
+        "openMs": 898,
+        "totalMs": 1409,
+        "released": false,
+        "cell": "A-03"
+      },
+      {
+        "memberId": "M-0110",
+        "label": "M-0110",
+        "ok": true,
+        "openMs": 805,
+        "totalMs": 1323,
+        "released": false,
+        "cell": "A-03"
+      },
+      {
+        "memberId": "M-0111",
+        "label": "M-0111",
+        "ok": true,
+        "openMs": 877,
+        "totalMs": 1682,
+        "released": false,
+        "cell": "A-03"
+      },
+      {
+        "memberId": "M-0112",
+        "label": "M-0112",
+        "ok": true,
+        "openMs": 895,
+        "totalMs": 1414,
+        "released": true,
+        "cell": "A-03"
+      },
+      {
+        "memberId": "M-0113",
+        "label": "M-0113",
+        "ok": true,
+        "openMs": 705,
+        "totalMs": 1293,
+        "released": false,
+        "cell": "A-04"
+      },
+      {
+        "memberId": "M-0114",
+        "label": "M-0114",
+        "ok": true,
+        "openMs": 883,
+        "totalMs": 1493,
+        "released": false,
+        "cell": "A-04"
+      },
+      {
+        "memberId": "M-0115",
+        "label": "M-0115",
+        "ok": true,
+        "openMs": 505,
+        "totalMs": 917,
+        "released": false,
+        "cell": "A-04"
+      },
+      {
+        "memberId": "M-0116",
+        "label": "M-0116",
+        "ok": true,
+        "openMs": 700,
+        "totalMs": 1110,
+        "released": true,
+        "cell": "A-04"
+      },
+      {
+        "memberId": "M-0117",
+        "label": "M-0117",
+        "ok": true,
+        "openMs": 792,
+        "totalMs": 1481,
+        "released": false,
+        "cell": "A-05"
+      },
+      {
+        "memberId": "M-0118",
+        "label": "M-0118",
+        "ok": true,
+        "openMs": 901,
+        "totalMs": 1311,
+        "released": false,
+        "cell": "A-05"
+      },
+      {
+        "memberId": "M-0119",
+        "label": "M-0119",
+        "ok": true,
+        "openMs": 720,
+        "totalMs": 1316,
+        "released": false,
+        "cell": "A-05"
+      },
+      {
+        "memberId": "M-0120",
+        "label": "M-0120",
+        "ok": true,
+        "openMs": 585,
+        "totalMs": 997,
+        "released": false,
+        "cell": "A-05"
+      },
+      {
+        "memberId": "M-0201",
+        "label": "M-0201",
+        "ok": true,
+        "openMs": 508,
+        "totalMs": 919,
+        "released": false,
+        "cell": "A-06"
+      },
+      {
+        "memberId": "M-0202",
+        "label": "M-0202",
+        "ok": true,
+        "openMs": 896,
+        "totalMs": 1496,
+        "released": false,
+        "cell": "A-06"
+      },
+      {
+        "memberId": "M-0203",
+        "label": "M-0203",
+        "ok": true,
+        "openMs": 1002,
+        "totalMs": 1814,
+        "released": false,
+        "cell": "A-06"
+      },
+      {
+        "memberId": "M-0204",
+        "label": "M-0204",
+        "ok": true,
+        "openMs": 809,
+        "totalMs": 1408,
+        "released": true,
+        "cell": "A-06"
+      },
+      {
+        "memberId": "M-0205",
+        "label": "M-0205",
+        "ok": true,
+        "openMs": 798,
+        "totalMs": 1386,
+        "released": false,
+        "cell": "A-07"
+      },
+      {
+        "memberId": "M-0206",
+        "label": "M-0206",
+        "ok": true,
+        "openMs": 983,
+        "totalMs": 1593,
+        "released": false,
+        "cell": "A-07"
+      },
+      {
+        "memberId": "M-0207",
+        "label": "M-0207",
+        "ok": true,
+        "openMs": 619,
+        "totalMs": 1198,
+        "released": false,
+        "cell": "A-07"
+      },
+      {
+        "memberId": "M-0208",
+        "label": "M-0208",
+        "ok": true,
+        "openMs": 607,
+        "totalMs": 1105,
+        "released": true,
+        "cell": "A-07"
+      },
+      {
+        "memberId": "M-0209",
+        "label": "M-0209",
+        "ok": true,
+        "openMs": 515,
+        "totalMs": 1117,
+        "released": false,
+        "cell": "A-08"
+      },
+      {
+        "memberId": "M-0210",
+        "label": "M-0210",
+        "ok": true,
+        "openMs": 776,
+        "totalMs": 1386,
+        "released": false,
+        "cell": "A-08"
+      },
+      {
+        "memberId": "M-0211",
+        "label": "M-0211",
+        "ok": true,
+        "openMs": 891,
+        "totalMs": 1507,
+        "released": false,
+        "cell": "A-08"
+      },
+      {
+        "memberId": "M-0212",
+        "label": "M-0212",
+        "ok": true,
+        "openMs": 809,
+        "totalMs": 1296,
+        "released": true,
+        "cell": "A-08"
+      },
+      {
+        "memberId": "M-0213",
+        "label": "M-0213",
+        "ok": true,
+        "openMs": 820,
+        "totalMs": 1413,
+        "released": false,
+        "cell": "A-09"
+      },
+      {
+        "memberId": "M-0214",
+        "label": "M-0214",
+        "ok": true,
+        "openMs": 878,
+        "totalMs": 2089,
+        "released": false,
+        "cell": "A-09"
+      },
+      {
+        "memberId": "M-0215",
+        "label": "M-0215",
+        "ok": true,
+        "openMs": 968,
+        "totalMs": 1475,
+        "released": false,
+        "cell": "A-09"
+      },
+      {
+        "memberId": "M-0216",
+        "label": "M-0216",
+        "ok": true,
+        "openMs": 895,
+        "totalMs": 1770,
+        "released": true,
+        "cell": "A-09"
+      },
+      {
+        "memberId": "M-0217",
+        "label": "M-0217",
+        "ok": true,
+        "openMs": 600,
+        "totalMs": 1006,
+        "released": false,
+        "cell": "A-10"
+      },
+      {
+        "memberId": "M-0218",
+        "label": "M-0218",
+        "ok": true,
+        "openMs": 411,
+        "totalMs": 918,
+        "released": false,
+        "cell": "A-10"
+      },
+      {
+        "memberId": "M-0219",
+        "label": "M-0219",
+        "ok": true,
+        "openMs": 582,
+        "totalMs": 986,
+        "released": false,
+        "cell": "A-10"
+      },
+      {
+        "memberId": "M-0220",
+        "label": "M-0220",
+        "ok": true,
+        "openMs": 803,
+        "totalMs": 1213,
+        "released": true,
+        "cell": "A-10"
+      },
+      {
+        "memberId": "M-0301",
+        "label": "M-0301",
+        "ok": true,
+        "openMs": 521,
+        "totalMs": 1120,
+        "released": false,
+        "cell": "A-11"
+      },
+      {
+        "memberId": "M-0302",
+        "label": "M-0302",
+        "ok": true,
+        "openMs": 1007,
+        "totalMs": 1516,
+        "released": false,
+        "cell": "A-11"
+      },
+      {
+        "memberId": "M-0303",
+        "label": "M-0303",
+        "ok": true,
+        "openMs": 575,
+        "totalMs": 1087,
+        "released": false,
+        "cell": "A-11"
+      },
+      {
+        "memberId": "M-0304",
+        "label": "M-0304",
+        "ok": true,
+        "openMs": 495,
+        "totalMs": 1385,
+        "released": true,
+        "cell": "A-11"
+      },
+      {
+        "memberId": "M-0305",
+        "label": "M-0305",
+        "ok": true,
+        "openMs": 1205,
+        "totalMs": 1694,
+        "released": false,
+        "cell": "A-12"
+      },
+      {
+        "memberId": "M-0306",
+        "label": "M-0306",
+        "ok": true,
+        "openMs": 706,
+        "totalMs": 1288,
+        "released": false,
+        "cell": "A-12"
+      },
+      {
+        "memberId": "M-0307",
+        "label": "M-0307",
+        "ok": true,
+        "openMs": 1190,
+        "totalMs": 2100,
+        "released": false,
+        "cell": "A-12"
+      },
+      {
+        "memberId": "M-0308",
+        "label": "M-0308",
+        "ok": true,
+        "openMs": 999,
+        "totalMs": 1516,
+        "released": true,
+        "cell": "A-12"
+      },
+      {
+        "memberId": "M-0309",
+        "label": "M-0309",
+        "ok": true,
+        "openMs": 814,
+        "totalMs": 1620,
+        "released": false,
+        "cell": "B-01"
+      },
+      {
+        "memberId": "M-0311",
+        "label": "M-0311",
+        "ok": true,
+        "openMs": 993,
+        "totalMs": 1515,
+        "released": false,
+        "cell": "B-01"
+      },
+      {
+        "memberId": "M-0312",
+        "label": "M-0312",
+        "ok": true,
+        "openMs": 511,
+        "totalMs": 1123,
+        "released": false,
+        "cell": "B-01"
+      },
+      {
+        "memberId": "M-0313",
+        "label": "M-0313",
+        "ok": true,
+        "openMs": 819,
+        "totalMs": 1501,
+        "released": false,
+        "cell": "B-02"
+      },
+      {
+        "memberId": "M-0314",
+        "label": "M-0314",
+        "ok": true,
+        "openMs": 998,
+        "totalMs": 1499,
+        "released": false,
+        "cell": "B-02"
+      },
+      {
+        "memberId": "M-0315",
+        "label": "M-0315",
+        "ok": true,
+        "openMs": 913,
+        "totalMs": 1512,
+        "released": false,
+        "cell": "B-02"
+      },
+      {
+        "memberId": "M-0316",
+        "label": "M-0316",
+        "ok": true,
+        "openMs": 905,
+        "totalMs": 1517,
+        "released": true,
+        "cell": "B-02"
+      },
+      {
+        "memberId": "M-0317",
+        "label": "M-0317",
+        "ok": true,
+        "openMs": 1294,
+        "totalMs": 1977,
+        "released": false,
+        "cell": "B-03"
+      },
+      {
+        "memberId": "M-0318",
+        "label": "M-0318",
+        "ok": true,
+        "openMs": 1804,
+        "totalMs": 2582,
+        "released": false,
+        "cell": "B-03"
+      },
+      {
+        "memberId": "M-0319",
+        "label": "M-0319",
+        "ok": true,
+        "openMs": 1003,
+        "totalMs": 1603,
+        "released": false,
+        "cell": "B-03"
+      },
+      {
+        "memberId": "M-0320",
+        "label": "M-0320",
+        "ok": true,
+        "openMs": 703,
+        "totalMs": 1593,
+        "released": true,
+        "cell": "B-03"
+      },
+      {
+        "memberId": "M-0401",
+        "label": "M-0401",
+        "ok": true,
+        "openMs": 1074,
+        "totalMs": 1787,
+        "released": false,
+        "cell": "B-04"
+      },
+      {
+        "memberId": "M-0402",
+        "label": "M-0402",
+        "ok": true,
+        "openMs": 776,
+        "totalMs": 1374,
+        "released": false,
+        "cell": "B-04"
+      },
+      {
+        "memberId": "M-0403",
+        "label": "M-0403",
+        "ok": true,
+        "openMs": 515,
+        "totalMs": 1210,
+        "released": false,
+        "cell": "B-04"
+      },
+      {
+        "memberId": "M-0404",
+        "label": "M-0404",
+        "ok": true,
+        "openMs": 622,
+        "totalMs": 1214,
+        "released": true,
+        "cell": "B-04"
+      },
+      {
+        "memberId": "M-0405",
+        "label": "M-0405",
+        "ok": true,
+        "openMs": 1225,
+        "totalMs": 2112,
+        "released": false,
+        "cell": "B-05"
+      },
+      {
+        "memberId": "M-0406",
+        "label": "M-0406",
+        "ok": true,
+        "openMs": 887,
+        "totalMs": 1400,
+        "released": false,
+        "cell": "B-05"
+      },
+      {
+        "memberId": "M-0407",
+        "label": "M-0407",
+        "ok": true,
+        "openMs": 892,
+        "totalMs": 1486,
+        "released": false,
+        "cell": "B-05"
+      },
+      {
+        "memberId": "M-0408",
+        "label": "M-0408",
+        "ok": true,
+        "openMs": 780,
+        "totalMs": 1481,
+        "released": true,
+        "cell": "B-05"
+      },
+      {
+        "memberId": "M-0409",
+        "label": "M-0409",
+        "ok": true,
+        "openMs": 599,
+        "totalMs": 895,
+        "released": false,
+        "cell": "B-06"
+      },
+      {
+        "memberId": "M-0410",
+        "label": "M-0410",
+        "ok": true,
+        "openMs": 496,
+        "totalMs": 1000,
+        "released": false,
+        "cell": "B-06"
+      },
+      {
+        "memberId": "M-0411",
+        "label": "M-0411",
+        "ok": true,
+        "openMs": 591,
+        "totalMs": 1199,
+        "released": false,
+        "cell": "B-06"
+      },
+      {
+        "memberId": "M-0412",
+        "label": "M-0412",
+        "ok": true,
+        "openMs": 1215,
+        "totalMs": 1709,
+        "released": true,
+        "cell": "B-06"
+      },
+      {
+        "memberId": "M-0413",
+        "label": "M-0413",
+        "ok": true,
+        "openMs": 508,
+        "totalMs": 913,
+        "released": false,
+        "cell": "B-07"
+      },
+      {
+        "memberId": "M-0414",
+        "label": "M-0414",
+        "ok": true,
+        "openMs": 591,
+        "totalMs": 1001,
+        "released": false,
+        "cell": "B-07"
+      },
+      {
+        "memberId": "M-0415",
+        "label": "M-0415",
+        "ok": true,
+        "openMs": 600,
+        "totalMs": 1113,
+        "released": false,
+        "cell": "B-07"
+      },
+      {
+        "memberId": "M-0416",
+        "label": "M-0416",
+        "ok": true,
+        "openMs": 990,
+        "totalMs": 1515,
+        "released": true,
+        "cell": "B-07"
+      },
+      {
+        "memberId": "M-0417",
+        "label": "M-0417",
+        "ok": true,
+        "openMs": 992,
+        "totalMs": 1608,
+        "released": false,
+        "cell": "B-08"
+      },
+      {
+        "memberId": "M-0418",
+        "label": "M-0418",
+        "ok": true,
+        "openMs": 485,
+        "totalMs": 894,
+        "released": false,
+        "cell": "B-08"
+      },
+      {
+        "memberId": "M-0419",
+        "label": "M-0419",
+        "ok": true,
+        "openMs": 1004,
+        "totalMs": 1497,
+        "released": false,
+        "cell": "B-08"
+      },
+      {
+        "memberId": "M-0420",
+        "label": "M-0420",
+        "ok": true,
+        "openMs": 791,
+        "totalMs": 1288,
+        "released": true,
+        "cell": "B-08"
+      },
+      {
+        "memberId": "M-0509",
+        "label": "M-0509",
+        "ok": true,
+        "openMs": 996,
+        "totalMs": 1915,
+        "released": false,
+        "cell": "B-11"
+      },
+      {
+        "memberId": "M-0510",
+        "label": "M-0510",
+        "ok": true,
+        "openMs": 894,
+        "totalMs": 2226,
+        "released": false,
+        "cell": "B-11"
+      },
+      {
+        "memberId": "M-0511",
+        "label": "M-0511",
+        "ok": true,
+        "openMs": 857,
+        "totalMs": 1170,
+        "released": false,
+        "cell": "B-11"
+      },
+      {
+        "memberId": "M-0512",
+        "label": "M-0512",
+        "ok": true,
+        "openMs": 824,
+        "totalMs": 1512,
+        "released": true,
+        "cell": "B-11"
+      },
+      {
+        "memberId": "M-0513",
+        "label": "M-0513",
+        "ok": true,
+        "openMs": 902,
+        "totalMs": 1512,
+        "released": false,
+        "cell": "B-12"
+      },
+      {
+        "memberId": "M-0514",
+        "label": "M-0514",
+        "ok": true,
+        "openMs": 1009,
+        "totalMs": 1915,
+        "released": false,
+        "cell": "B-12"
+      },
+      {
+        "memberId": "M-0515",
+        "label": "M-0515",
+        "ok": true,
+        "openMs": 1009,
+        "totalMs": 1716,
+        "released": false,
+        "cell": "B-12"
+      },
+      {
+        "memberId": "M-0516",
+        "label": "M-0516",
+        "ok": true,
+        "openMs": 900,
+        "totalMs": 1419,
+        "released": true,
+        "cell": "B-12"
+      },
+      {
+        "memberId": "M-0517",
+        "label": "M-0517",
+        "ok": true,
+        "openMs": 712,
+        "totalMs": 1295,
+        "released": false,
+        "cell": "C-01"
+      },
+      {
+        "memberId": "M-0518",
+        "label": "M-0518",
+        "ok": true,
+        "openMs": 715,
+        "totalMs": 1208,
+        "released": false,
+        "cell": "C-01"
+      },
+      {
+        "memberId": "M-0519",
+        "label": "M-0519",
+        "ok": true,
+        "openMs": 695,
+        "totalMs": 1198,
+        "released": false,
+        "cell": "C-01"
+      },
+      {
+        "memberId": "M-0520",
+        "label": "M-0520",
+        "ok": true,
+        "openMs": 816,
+        "totalMs": 1416,
+        "released": true,
+        "cell": "C-01"
+      },
+      {
+        "memberId": "M-0601",
+        "label": "M-0601",
+        "ok": true,
+        "openMs": 1004,
+        "totalMs": 1699,
+        "released": false,
+        "cell": "C-02"
+      },
+      {
+        "memberId": "M-0602",
+        "label": "M-0602",
+        "ok": true,
+        "openMs": 806,
+        "totalMs": 1406,
+        "released": false,
+        "cell": "C-02"
+      },
+      {
+        "memberId": "M-0603",
+        "label": "M-0603",
+        "ok": true,
+        "openMs": 696,
+        "totalMs": 1213,
+        "released": false,
+        "cell": "C-02"
+      },
+      {
+        "memberId": "M-0604",
+        "label": "M-0604",
+        "ok": true,
+        "openMs": 687,
+        "totalMs": 1291,
+        "released": true,
+        "cell": "C-02"
+      },
+      {
+        "memberId": "M-0605",
+        "label": "M-0605",
+        "ok": true,
+        "openMs": 1086,
+        "totalMs": 1686,
+        "released": false,
+        "cell": "C-03"
+      },
+      {
+        "memberId": "M-0606",
+        "label": "M-0606",
+        "ok": true,
+        "openMs": 684,
+        "totalMs": 1095,
+        "released": false,
+        "cell": "C-03"
+      },
+      {
+        "memberId": "M-0607",
+        "label": "M-0607",
+        "ok": true,
+        "openMs": 696,
+        "totalMs": 1285,
+        "released": false,
+        "cell": "C-03"
+      },
+      {
+        "memberId": "M-0608",
+        "label": "M-0608",
+        "ok": true,
+        "openMs": 605,
+        "totalMs": 1206,
+        "released": true,
+        "cell": "C-03"
+      },
+      {
+        "memberId": "M-0609",
+        "label": "M-0609",
+        "ok": true,
+        "openMs": 710,
+        "totalMs": 1415,
+        "released": false,
+        "cell": "C-04"
+      },
+      {
+        "memberId": "M-0610",
+        "label": "M-0610",
+        "ok": true,
+        "openMs": 594,
+        "totalMs": 1085,
+        "released": false,
+        "cell": "C-04"
+      },
+      {
+        "memberId": "M-0611",
+        "label": "M-0611",
+        "ok": true,
+        "openMs": 400,
+        "totalMs": 705,
+        "released": false,
+        "cell": "C-04"
+      },
+      {
+        "memberId": "M-0612",
+        "label": "M-0612",
+        "ok": true,
+        "openMs": 697,
+        "totalMs": 1195,
+        "released": true,
+        "cell": "C-04"
+      },
+      {
+        "memberId": "M-0613",
+        "label": "M-0613",
+        "ok": true,
+        "openMs": 599,
+        "totalMs": 1117,
+        "released": false,
+        "cell": "C-05"
+      },
+      {
+        "memberId": "M-0614",
+        "label": "M-0614",
+        "ok": true,
+        "openMs": 679,
+        "totalMs": 1163,
+        "released": false,
+        "cell": "C-05"
+      },
+      {
+        "memberId": "M-0615",
+        "label": "M-0615",
+        "ok": true,
+        "openMs": 788,
+        "totalMs": 1408,
+        "released": false,
+        "cell": "C-05"
+      },
+      {
+        "memberId": "M-0616",
+        "label": "M-0616",
+        "ok": true,
+        "openMs": 506,
+        "totalMs": 1008,
+        "released": true,
+        "cell": "C-05"
+      },
+      {
+        "memberId": "M-0617",
+        "label": "M-0617",
+        "ok": true,
+        "openMs": 494,
+        "totalMs": 895,
+        "released": false,
+        "cell": "C-06"
+      },
+      {
+        "memberId": "M-0618",
+        "label": "M-0618",
+        "ok": true,
+        "openMs": 494,
+        "totalMs": 898,
+        "released": false,
+        "cell": "C-06"
+      },
+      {
+        "memberId": "M-0619",
+        "label": "M-0619",
+        "ok": true,
+        "openMs": 386,
+        "totalMs": 796,
+        "released": false,
+        "cell": "C-06"
+      },
+      {
+        "memberId": "M-0620",
+        "label": "M-0620",
+        "ok": true,
+        "openMs": 594,
+        "totalMs": 996,
+        "released": true,
+        "cell": "C-06"
+      }
+    ],
+    "denialLog": [
+      {
+        "label": "M0101-revoke",
+        "expectedCode": "CREDENTIAL_REVOKED",
+        "initialCode": "CREDENTIAL_REVOKED",
+        "recheckCode": "CREDENTIAL_REVOKED"
+      },
+      {
+        "label": "M0101-revoke-api",
+        "nodeStatus": 409,
+        "nodeCode": "CREDENTIAL_REVOKED"
+      },
+      {
+        "label": "M0310-removed",
+        "expectedCode": "CREDENTIAL_REVOKED",
+        "initialCode": "CREDENTIAL_REVOKED",
+        "recheckCode": "CREDENTIAL_REVOKED"
+      },
+      {
+        "label": "M0310-removed-api",
+        "nodeStatus": 409,
+        "nodeCode": "CREDENTIAL_REVOKED"
+      },
+      {
+        "label": "M0102-used-reopen",
+        "expectedCode": "CREDENTIAL_USED",
+        "initialCode": "CREDENTIAL_USED",
+        "recheckCode": "CREDENTIAL_USED"
+      },
+      {
+        "label": "M0102-used-api",
+        "nodeStatus": 409,
+        "nodeCode": "CREDENTIAL_USED"
+      },
+      {
+        "label": "M0103-old",
+        "expectedCode": "CREDENTIAL_SUPERSEDED",
+        "initialCode": "CREDENTIAL_SUPERSEDED",
+        "recheckCode": "CREDENTIAL_SUPERSEDED"
+      },
+      {
+        "label": "M0103-reissue-old-api",
+        "nodeStatus": 409,
+        "nodeCode": "CREDENTIAL_SUPERSEDED"
+      },
+      {
+        "label": "M0201-batch-update-old",
+        "expectedCode": "CREDENTIAL_SUPERSEDED",
+        "initialCode": "CREDENTIAL_SUPERSEDED",
+        "recheckCode": "CREDENTIAL_SUPERSEDED"
+      },
+      {
+        "label": "M0201-batch-update-old-api",
+        "nodeStatus": 409,
+        "nodeCode": "CREDENTIAL_SUPERSEDED"
+      },
+      {
+        "label": "M0405-reissue-old-api",
+        "nodeStatus": 409,
+        "nodeCode": "CREDENTIAL_SUPERSEDED"
+      }
+    ],
+    "perf": {
+      "individualIssue": [
+        {
+          "member": "M-0601",
+          "issueMs": 32,
+          "readyMs": 45,
+          "pass": true
+        },
+        {
+          "member": "M-0602",
+          "issueMs": 17,
+          "readyMs": 60,
+          "pass": true
+        },
+        {
+          "member": "M-0603",
+          "issueMs": 18,
+          "readyMs": 30,
+          "pass": true
+        }
+      ],
+      "selectFeedback": [
+        {
+          "ms": 91.9,
+          "action": "locker-select"
+        },
+        {
+          "ms": 104.9,
+          "action": "locker-select"
+        },
+        {
+          "ms": 94.9,
+          "action": "locker-select"
+        },
+        {
+          "ms": 98.3,
+          "action": "locker-select"
+        },
+        {
+          "ms": 19.7,
+          "action": "locker-select"
+        },
+        {
+          "ms": 77.4,
+          "action": "locker-select"
+        },
+        {
+          "ms": 75.3,
+          "action": "locker-select"
+        },
+        {
+          "ms": 72.2,
+          "action": "locker-select"
+        }
+      ],
+      "selectWall": [
+        {
+          "cell": "C-07",
+          "wallMs": 595
+        },
+        {
+          "cell": "C-08",
+          "wallMs": 604
+        },
+        {
+          "cell": "C-09",
+          "wallMs": 591
+        },
+        {
+          "cell": "C-10",
+          "wallMs": 502
+        },
+        {
+          "cell": "C-11",
+          "wallMs": 679
+        },
+        {
+          "cell": "C-12",
+          "wallMs": 485
+        },
+        {
+          "cell": "C-08",
+          "wallMs": 393
+        },
+        {
+          "cell": "C-09",
+          "wallMs": 487
+        }
+      ],
+      "statusApiMs": 19,
+      "statusUiMs": 271.8,
+      "batchConfirmOpenMs": 1987,
+      "batchConfirmLockMs": 1606,
+      "cpuBenchmark": {
+        "fastMs": 112.8,
+        "slowMs": 118.2,
+        "ratio": 1.05
+      },
+      "statusUiWallMs": 1755,
+      "statusUi": {
+        "mountToRowsMs": 271.8,
+        "rows": 120,
+        "at": "2026-12-10T03:40:33.072Z"
+      },
+      "selectGate": {
+        "total": 8,
+        "passCount150": 8,
+        "medianMs": 84.7,
+        "maxMs": 104.9,
+        "thresholdMs": 150
+      },
+      "statusApiFinalMs": 85
+    },
+    "credCounts": {
+      "used": 118,
+      "revoked": 2,
+      "superseded": 22,
+      "issued": 0
+    }
+  },
+  "checks": [
+    {
+      "id": "M03",
+      "desc": "按成员存放：六批各 20 人共 120 成员、120 袋件、30 个共享格（每格 4 人），保留 C-07..C-12 给前台",
+      "pass": true,
+      "detail": "{\"batches\":6,\"members\":120,\"removed\":0,\"picked\":0,\"credentials\":0,\"credentialIssued\":0,\"credentialUsed\":0,\"credentialRevoked\":0,\"credentialSuperseded\":0,\"bagsStored\":120,\"bagsRetrieved\":0,\"programCells\":30,\"cellsOccupied\":30,\"cellsFree\":0,\"openLogs\":0,\"openedAttempts\":0,\"deniedAttempts\":0}"
+    },
+    {
+      "id": "M03b",
+      "desc": "会员计划之外仍有 6 个空闲格（C-07..C-12）可供眼前顾客选格",
+      "pass": true,
+      "detail": "[\"C-07\",\"C-08\",\"C-09\",\"C-10\",\"C-11\",\"C-12\"]"
+    },
+    {
+      "id": "M04-M-0601",
+      "desc": "个人发放 M-0601 后凭据 350ms 内可用（实测 45ms，发放接口 32ms）",
+      "pass": true,
+      "detail": "{\"readyMs\":45,\"issueMs\":32,\"generation\":1}"
+    },
+    {
+      "id": "M04-M-0602",
+      "desc": "个人发放 M-0602 后凭据 350ms 内可用（实测 60ms，发放接口 17ms）",
+      "pass": true,
+      "detail": "{\"readyMs\":60,\"issueMs\":17,\"generation\":1}"
+    },
+    {
+      "id": "M04-M-0603",
+      "desc": "个人发放 M-0603 后凭据 350ms 内可用（实测 30ms，发放接口 18ms）",
+      "pass": true,
+      "detail": "{\"readyMs\":30,\"issueMs\":18,\"generation\":1}"
+    },
+    {
+      "id": "M05a",
+      "desc": "MB-01 批量发放 20 张凭据",
+      "pass": true,
+      "detail": "{\"issued\":20}"
+    },
+    {
+      "id": "M05b",
+      "desc": "MB-02 批量发放 20 张凭据",
+      "pass": true,
+      "detail": "{\"issued\":20}"
+    },
+    {
+      "id": "M05c",
+      "desc": "4x 降速站员 Chromium 中 120 份状态查询+渲染 ≤4s（页面内 271.8ms；Playwright 墙钟旁证 1755ms）",
+      "pass": true,
+      "detail": "{\"inPage\":{\"mountToRowsMs\":271.8,\"rows\":120,\"at\":\"2026-12-10T03:40:33.072Z\"},\"wallMs\":1755}"
+    },
+    {
+      "id": "M06",
+      "desc": "120 份成员/凭据状态接口查询 ≤4s（实测 19ms，成员 120、凭据 43）",
+      "pass": true,
+      "detail": "{\"apiMs\":19,\"credentials\":43}"
+    },
+    {
+      "id": "M01",
+      "desc": "手机凭据 / 站员台 / 顾客触屏为三个独立 Chromium 实例（不同进程树根 PID）",
+      "pass": true,
+      "detail": "{\"staff\":10106,\"phone\":10186,\"touch\":10247}"
+    },
+    {
+      "id": "M02",
+      "desc": "全部驱动页面经 CDP 应用 4x CPU 降速（setCPUThrottlingRate）",
+      "pass": true,
+      "detail": "{\"appliedPages\":4,\"methods\":[\"Emulation.setCPUThrottlingRate\"]}"
+    },
+    {
+      "id": "M07",
+      "desc": "批量发放期间前台选格页面内反馈：8/8 次 ≤150ms，中位数 84.7ms、最大 104.9ms（门禁 ≥80% 且中位数 ≤150；墙钟旁证最大 679ms 含 CDP 开销）",
+      "pass": true,
+      "detail": "{\"samples\":[91.9,104.9,94.9,98.3,19.7,77.4,75.3,72.2],\"passCount150\":8,\"median\":84.65,\"max\":104.9,\"wall\":[{\"cell\":\"C-07\",\"wallMs\":595},{\"cell\":\"C-08\",\"wallMs\":604},{\"cell\":\"C-09\",\"wallMs\":591},{\"cell\":\"C-10\",\"wallMs\":502},{\"cell\":\"C-11\",\"wallMs\":679},{\"cell\":\"C-12\",\"wallMs\":485},{\"cell\":\"C-08\",\"wallMs\":393},{\"cell\":\"C-09\",\"wallMs\":487}]}"
+    },
+    {
+      "id": "M09",
+      "desc": "批量发放中撤下 M-0310：成员状态 removed 且其凭据同步 revoked（无有效凭据）",
+      "pass": true,
+      "detail": "{\"member\":\"removed\",\"credential\":\"revoked\",\"reason\":\"成员撤下：批量发放中撤下\"}"
+    },
+    {
+      "id": "M10a",
+      "desc": "站员台撤回 M-0101 凭据（UI 操作落库 revoked）",
+      "pass": true,
+      "detail": "{\"code\":\"590666\",\"status\":\"revoked\"}"
+    },
+    {
+      "id": "M10b",
+      "desc": "撤回凭据在 4x 降速手机页打开被拒（UI 重试 + API 双验，CREDENTIAL_REVOKED，无开门指令）",
+      "pass": true,
+      "detail": "{\"ui\":{\"initialCode\":\"CREDENTIAL_REVOKED\",\"recheckCode\":\"CREDENTIAL_REVOKED\"},\"api\":{\"status\":409,\"code\":\"CREDENTIAL_REVOKED\"}}"
+    },
+    {
+      "id": "M09b",
+      "desc": "批量中被撤下成员的手机凭据打开被拒（撤下即撤回，CREDENTIAL_REVOKED）",
+      "pass": true,
+      "detail": "{\"ui\":{\"initialCode\":\"CREDENTIAL_REVOKED\",\"recheckCode\":\"CREDENTIAL_REVOKED\"},\"api\":\"CREDENTIAL_REVOKED\"}"
+    },
+    {
+      "id": "M12",
+      "desc": "M-0102 凭本人凭据在 4x 手机页完成 开门→取件→关门（真实 member_open/lock）；A-01 仍有他人袋件未释放",
+      "pass": true,
+      "detail": "{\"memberId\":\"M-0102-special\",\"label\":\"M-0102-special\",\"ok\":true,\"openMs\":2994,\"totalMs\":3895,\"released\":false,\"cell\":\"A-01\"}"
+    },
+    {
+      "id": "M13",
+      "desc": "已使用凭据再次打开被拒（手机 UI 重试 + API：CREDENTIAL_USED），不产生第二条开门指令",
+      "pass": true,
+      "detail": "{\"ui\":{\"initialCode\":\"CREDENTIAL_USED\",\"recheckCode\":\"CREDENTIAL_USED\"},\"api\":\"CREDENTIAL_USED\"}"
+    },
+    {
+      "id": "M14a",
+      "desc": "交错补发：M-0103 站员 UI 补发产生第 2 代凭据，且与 M-0104 手机取件并发完成",
+      "pass": true,
+      "detail": "{\"newGen\":2,\"newStatus\":\"issued\",\"m0104\":{\"memberId\":\"M-0104-concurrent\",\"label\":\"M-0104-concurrent\",\"ok\":true,\"openMs\":6406,\"totalMs\":7996,\"released\":false,\"cell\":\"A-01\"}}"
+    },
+    {
+      "id": "M14b",
+      "desc": "M-0103 旧凭据在补发后重开被拒（CREDENTIAL_SUPERSEDED），旧尝试无开门指令",
+      "pass": true,
+      "detail": "{\"ui\":{\"initialCode\":\"CREDENTIAL_SUPERSEDED\",\"recheckCode\":\"CREDENTIAL_SUPERSEDED\"}}"
+    },
+    {
+      "id": "M14c",
+      "desc": "M-0103 新凭据（补发）可正常手机开门取件",
+      "pass": true,
+      "detail": "{\"memberId\":\"M-0103-new\",\"label\":\"M-0103-new\",\"ok\":true,\"openMs\":1496,\"totalMs\":2309,\"released\":false,\"cell\":\"A-01\"}"
+    },
+    {
+      "id": "M15a",
+      "desc": "站员台整批换发 MB-02：20 张 gen2 生效，20 张 gen1 全部 superseded",
+      "pass": true,
+      "detail": "{\"gen\":2,\"superseded\":20}"
+    },
+    {
+      "id": "M15b",
+      "desc": "批次更新后 M-0201 旧凭据重开仍被拒（CREDENTIAL_SUPERSEDED），旧凭据不能因批次更新重新生效",
+      "pass": true,
+      "detail": "{\"ui\":{\"initialCode\":\"CREDENTIAL_SUPERSEDED\",\"recheckCode\":\"CREDENTIAL_SUPERSEDED\"},\"api\":\"CREDENTIAL_SUPERSEDED\"}"
+    },
+    {
+      "id": "M16a",
+      "desc": "MB-04/MB-05 各发放 20；MB-06 批量发放 17（M-0601..03 已有个人凭据，跳过不重复）",
+      "pass": true,
+      "detail": "{\"b4\":20,\"b5\":20,\"b6Issued\":17,\"b6Skipped\":3}"
+    },
+    {
+      "id": "M16b",
+      "desc": "两组各 4 个手机凭据并发开门，站员两次批量确认开门全部成功（各组确认耗时 1987/1791ms，最大 1987ms）",
+      "pass": true,
+      "detail": "{\"openConfirmMs\":[1987,1791]}"
+    },
+    {
+      "id": "M16c",
+      "desc": "两轮批量确认落锁后 8 人全部取件完成；B-09/B-10 各 4 人同格取空后释放（各组落锁确认 1199/1606ms）",
+      "pass": true,
+      "detail": "[{\"mid\":\"M-0501\",\"cell\":\"B-09\",\"released\":true},{\"mid\":\"M-0502\",\"cell\":\"B-09\",\"released\":true},{\"mid\":\"M-0503\",\"cell\":\"B-09\",\"released\":true},{\"mid\":\"M-0504\",\"cell\":\"B-09\",\"released\":true},{\"mid\":\"M-0505\",\"cell\":\"B-10\",\"released\":true},{\"mid\":\"M-0506\",\"cell\":\"B-10\",\"released\":true},{\"mid\":\"M-0507\",\"cell\":\"B-10\",\"released\":true},{\"mid\":\"M-0508\",\"cell\":\"B-10\",\"released\":true}]"
+    },
+    {
+      "id": "M08",
+      "desc": "眼前顾客在会员批量/取件期间仍完成选格→寄存→取空释放全流程（C-07，回执 722458，旅程 4695ms）",
+      "pass": true,
+      "detail": "{\"receipt\":\"722458\",\"journeyMs\":4695}"
+    },
+    {
+      "id": "M17",
+      "desc": "其余 107 名成员逐一在 4x 降速手机页完成凭据取件（成功 107/107，异常 0）",
+      "pass": true,
+      "detail": "{\"massDone\":107,\"massErrors\":[],\"elapsedSec\":152}"
+    },
+    {
+      "id": "M21",
+      "desc": "同格仍有他人袋件时不可释放：B-01 构造 release_lock 被拒（rejected_items_remain），格口保持 occupied、袋件仍在",
+      "pass": true,
+      "detail": "{\"guardProbe\":{\"sessionId\":\"LS-20261210-0013\",\"commandId\":\"cmd_e099790e14d34c59\",\"outcome\":\"rejected_items_remain\"},\"b01Status\":\"occupied\"}"
+    },
+    {
+      "id": "M22",
+      "desc": "全量一致性核对（含会员凭据子系统不变量）0 错误",
+      "pass": true,
+      "detail": "{\"errors\":[],\"counts\":{\"lockers\":36,\"sessions\":31,\"completed\":29,\"active\":2,\"commands\":241,\"pendingCommands\":0,\"confirmedCommands\":240,\"rejectedCommands\":1,\"receipts\":1,\"ledgerRows\":240,\"verificationRequests\":0,\"pendingVerifications\":0,\"eventLogRows\":241,\"deskBound\":0,\"member\":{\"batches\":6,\"members\":120,\"credentials\":142,\"bags\":120,\"memberOpenCommands\":118,\"memberLockCommands\":118,\"credentialOpenLogs\":247}}}"
+    },
+    {
+      "id": "M18",
+      "desc": "手机凭据成功操作次数与真实开门记录一致：UI 成功循环 118、used 凭据 118、已确认 member_open 118、member_lock 118（均应为 118）",
+      "pass": true,
+      "detail": "{\"uiCycleSuccess\":118,\"members\":[{\"status\":\"active\",\"n\":1},{\"status\":\"picked\",\"n\":118},{\"status\":\"removed\",\"n\":1}],\"credentials\":[{\"status\":\"revoked\",\"n\":2,\"max_gen\":1},{\"status\":\"superseded\",\"n\":22,\"max_gen\":1},{\"status\":\"used\",\"n\":118,\"max_gen\":2}],\"bags\":[{\"status\":\"retrieved\",\"n\":118},{\"status\":\"stored\",\"n\":2}],\"lockers\":[{\"status\":\"free\",\"n\":34},{\"status\":\"occupied\",\"n\":2}],\"memberCommands\":[{\"stage\":\"member_lock\",\"status\":\"confirmed\",\"n\":118},{\"stage\":\"member_open\",\"status\":\"confirmed\",\"n\":118}],\"openOutcomes\":[{\"outcome\":\"denied_revoked\",\"n\":4},{\"outcome\":\"denied_superseded\",\"n\":5},{\"outcome\":\"denied_used\",\"n\":2},{\"outcome\":\"lock_dispatched\",\"n\":118},{\"outcome\":\"opened\",\"n\":118}],\"orphanOpened\":0,\"untracedMemberOpens\":0,\"deniedWithCommand\":0,\"usedCredentials\":118,\"confirmedMemberOpen\":118,\"confirmedMemberLock\":118,\"storedCells\":[{\"id\":\"A-01\",\"item_count\":1,\"bags\":1},{\"id\":\"B-01\",\"item_count\":1,\"bags\":1}]}"
+    },
+    {
+      "id": "M23",
+      "desc": "凭据尝试审计与真实开门指令一一对应：无孤儿 opened、无未溯源 member_open、拒绝尝试无指令（登记人/站员无法代开）",
+      "pass": true,
+      "detail": "{\"orphanOpened\":0,\"untraced\":0,\"deniedWithCmd\":0}"
+    },
+    {
+      "id": "M19",
+      "desc": "凭据终态账实相符：used=118、revoked=2（M-0101/M-0310）、superseded=22（MB-02 旧代 20 + M-0103/M-0405 补发旧代）、issued=0、总代数行 142",
+      "pass": true,
+      "detail": "{\"credCounts\":{\"used\":118,\"revoked\":2,\"superseded\":22,\"issued\":0},\"total\":142,\"db\":[{\"status\":\"revoked\",\"n\":2,\"max_gen\":1},{\"status\":\"superseded\",\"n\":22,\"max_gen\":1},{\"status\":\"used\",\"n\":118,\"max_gen\":2}]}"
+    },
+    {
+      "id": "M20",
+      "desc": "袋件与格口终态：在格袋件 2（A-01 M-0101 撤回留袋、B-01 M-0310 撤下留袋）、已取 118；36 格中 free=34、occupied=2",
+      "pass": true,
+      "detail": "{\"bags\":[{\"status\":\"retrieved\",\"n\":118},{\"status\":\"stored\",\"n\":2}],\"lockers\":[{\"status\":\"free\",\"n\":34},{\"status\":\"occupied\",\"n\":2}],\"storedCells\":[{\"id\":\"A-01\",\"item_count\":1,\"bags\":1},{\"id\":\"B-01\",\"item_count\":1,\"bags\":1}]}"
+    },
+    {
+      "id": "M06b",
+      "desc": "终态 120 成员 / 142 凭据状态查询 ≤4s（实测 85ms）",
+      "pass": true,
+      "detail": "{\"ms\":85}"
+    },
+    {
+      "id": "M24",
+      "desc": "全程三个 Chromium（含全部手机子页面）无页面 JS 错误",
+      "pass": true,
+      "detail": "{\"pageErrors\":[]}"
+    },
+    {
+      "id": "M25",
+      "desc": "性能预算全部达成：个人发放 ≤350ms、选格反馈门禁（≥80% 且中位数 ≤150ms）、120 状态 ≤4s、批量确认秒级",
+      "pass": true,
+      "detail": "{\"individualIssue\":[{\"member\":\"M-0601\",\"issueMs\":32,\"readyMs\":45,\"pass\":true},{\"member\":\"M-0602\",\"issueMs\":17,\"readyMs\":60,\"pass\":true},{\"member\":\"M-0603\",\"issueMs\":18,\"readyMs\":30,\"pass\":true}],\"selectFeedback\":[{\"ms\":91.9,\"action\":\"locker-select\"},{\"ms\":104.9,\"action\":\"locker-select\"},{\"ms\":94.9,\"action\":\"locker-select\"},{\"ms\":98.3,\"action\":\"locker-select\"},{\"ms\":19.7,\"action\":\"locker-select\"},{\"ms\":77.4,\"action\":\"locker-select\"},{\"ms\":75.3,\"action\":\"locker-select\"},{\"ms\":72.2,\"action\":\"locker-select\"}],\"selectWall\":[{\"cell\":\"C-07\",\"wallMs\":595},{\"cell\":\"C-08\",\"wallMs\":604},{\"cell\":\"C-09\",\"wallMs\":591},{\"cell\":\"C-10\",\"wallMs\":502},{\"cell\":\"C-11\",\"wallMs\":679},{\"cell\":\"C-12\",\"wallMs\":485},{\"cell\":\"C-08\",\"wallMs\":393},{\"cell\":\"C-09\",\"wallMs\":487}],\"statusApiMs\":19,\"statusUiMs\":271.8,\"batchConfirmOpenMs\":1987,\"batchConfirmLockMs\":1606,\"cpuBenchmark\":{\"fastMs\":112.8,\"slowMs\":118.2,\"ratio\":1.05},\"statusUiWallMs\":1755,\"statusUi\":{\"mountToRowsMs\":271.8,\"rows\":120,\"at\":\"2026-12-10T03:40:33.072Z\"},\"selectGate\":{\"total\":8,\"passCount150\":8,\"medianMs\":84.7,\"maxMs\":104.9,\"thresholdMs\":150},\"statusApiFinalMs\":85}"
+    }
+  ]
+}

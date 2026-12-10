@@ -2,10 +2,12 @@
 export class ApiError extends Error {
   status: number;
   code: string;
-  constructor(status: number, code: string, message: string) {
+  data: any;
+  constructor(status: number, code: string, message: string, data?: any) {
     super(message);
     this.status = status;
     this.code = code;
+    this.data = data ?? null;
   }
 }
 
@@ -20,7 +22,10 @@ async function request<T>(method: string, path: string, body?: unknown, token?: 
   const text = await res.text();
   const data = text ? JSON.parse(text) : null;
   if (!res.ok) {
-    throw new ApiError(res.status, data?.error?.code ?? 'HTTP_ERROR', data?.error?.message ?? `请求失败（${res.status}）`);
+    // 兼容两种错误体：全局错误中间件的 { error: { code, message } } 与凭据拒绝的扁平 { code, message }
+    const code = data?.error?.code ?? data?.code ?? 'HTTP_ERROR';
+    const message = data?.error?.message ?? data?.message ?? `请求失败（${res.status}）`;
+    throw new ApiError(res.status, code, message, data);
   }
   return data as T;
 }
@@ -74,6 +79,8 @@ export const STAGE_LABEL: Record<string, string> = {
   mid_lock: '中途落锁',
   release_open: '释放开门',
   release_lock: '最终释放落锁',
+  member_open: '凭据开门',
+  member_lock: '凭据取件落锁',
 };
 
 export function fmtTime(iso: string | null | undefined): string {

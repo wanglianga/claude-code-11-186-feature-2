@@ -15,7 +15,10 @@
     "start": "node dist/server/main.js",
     "verify": "npm run build && node tests/acceptance.mjs",
     "verify:run": "node tests/acceptance.mjs",
-    "verify:ui": "node tests/acceptance.mjs --headed"
+    "verify:ui": "node tests/acceptance.mjs --headed",
+    "verify:members": "npm run build && node tests/member-acceptance.mjs",
+    "verify:members:run": "node tests/member-acceptance.mjs",
+    "verify:all": "npm run build && node tests/acceptance.mjs && node tests/member-acceptance.mjs"
   },
   "dependencies": {
     "express": "^4.21.2",

@@ -166,7 +166,7 @@ export default function DepositFlow() {
                   data-status={l.status}
                   data-selected={selectedId === l.id}
                   disabled={l.status !== 'free'}
-                  onClick={() => setSelectedId(l.id)}
+                  onClick={() => { metrics.click('locker-select'); setSelectedId(l.id); }}
                   aria-label={`柜格 ${l.id} ${l.size} ${l.status === 'free' ? '空闲' : '占用'}`}
                 >
                   <span className="lc-id">{l.id}</span>
